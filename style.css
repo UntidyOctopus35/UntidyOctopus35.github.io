@@ -123,7 +123,8 @@ a { color: inherit; }
 }
 .pulse { flex: 1; height: 1.5em; min-width: 0; overflow: visible; }
 .pulse .beat { stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke; }
-/* The line is wiped on and off from the left at a steady speed, with no pause. */
+/* A window 60% of the line wide slides across at one steady speed: the head
+   draws while the tail erases, so something is always moving. */
 .pulse { animation: draw 1.5s linear infinite; }
 .line-pink {
   color: var(--fuchsia);
@@ -132,9 +133,8 @@ a { color: inherit; }
   paint-order: stroke fill;
 }
 @keyframes draw {
-  from { clip-path: inset(-30px 100% -30px -30px); }
-  50% { clip-path: inset(-30px -30px -30px -30px); }
-  to { clip-path: inset(-30px -30px -30px 100%); }
+  from { clip-path: inset(-30px 100% -30px -60%); }
+  to { clip-path: inset(-30px -60% -30px 100%); }
 }
 .lede {
   max-width: 34ch; margin: 2rem 0 1.8rem;
