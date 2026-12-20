@@ -123,9 +123,10 @@ a { color: inherit; }
 }
 .pulse { flex: 1; height: 1.5em; min-width: 0; overflow: visible; }
 .pulse .beat { stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke; }
-/* A window 60% of the line wide slides across at one steady speed: the head
-   draws while the tail erases, so something is always moving. */
-.pulse { animation: draw 1.5s linear infinite; }
+/* The line is always whole. Its beats travel along it at one steady speed:
+   the path is three identical beats long and slides left by exactly one. */
+.pulse { clip-path: inset(-30px 0); }
+.pulse .run { animation: draw 1.5s linear infinite; }
 .line-pink {
   color: var(--fuchsia);
   -webkit-text-stroke: 3px var(--ink);
@@ -133,8 +134,8 @@ a { color: inherit; }
   paint-order: stroke fill;
 }
 @keyframes draw {
-  from { clip-path: inset(-30px 100% -30px -60%); }
-  to { clip-path: inset(-30px -60% -30px 100%); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-320px); }
 }
 .lede {
   max-width: 34ch; margin: 2rem 0 1.8rem;
@@ -311,5 +312,5 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .pulse { animation: none; }
+  .pulse .run { animation: none; }
 }
