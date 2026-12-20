@@ -58,6 +58,8 @@ window.PROJECTS = [
     kind: "Desktop app",
     image: "assets/img/clearday.png",
     caseStudy: "clearday/",
+    shot: "assets/img/clearday/today.webp",
+    shotAlt: "Clearday's Today screen: a sidebar of projects, today's tasks, and the week ahead along the bottom.",
   },
   {
     id: "pixel",

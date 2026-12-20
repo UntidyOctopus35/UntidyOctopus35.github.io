@@ -112,10 +112,10 @@ a { color: inherit; }
 .hero {
   position: relative;
   width: var(--wide); margin: 0 auto;
-  padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem);
+  padding: clamp(3.5rem, 5vw, 4rem) 0 clamp(2.5rem, 4vw, 3rem);
 }
 .hero h1 {
-  font-size: clamp(3.6rem, 15.5vw, 12.5rem);
+  font-size: clamp(3.6rem, 10.5vw, 8rem);
   font-weight: 800; line-height: 0.86; letter-spacing: -0.055em;
   text-transform: uppercase;
 }
@@ -146,7 +146,7 @@ a { color: inherit; }
   to { stroke-dashoffset: calc(var(--len, 1100px) * -1); }
 }
 .lede {
-  max-width: 34ch; margin: 2rem 0 1.8rem;
+  max-width: 44ch; margin: 1.5rem 0 1.5rem;
   font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 500; line-height: 1.3;
 }
 
@@ -184,6 +184,29 @@ h2 {
   margin-bottom: 2rem;
 }
 
+.hero-work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; margin-top: 1.6rem; }
+.hero-work a {
+  display: block; text-decoration: none; background: var(--white);
+  border: var(--edge); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); overflow: hidden;
+}
+.hero-work img { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top left; border-bottom: var(--edge); }
+.hero-work img.contain { object-fit: contain; object-position: center; background: var(--cyan); padding: 0.4rem; }
+.hero-work span { display: block; padding: 0.35rem 0.5rem 0.45rem; font-size: 0.8rem; font-weight: 600; line-height: 1.2; }
+.hero-work b { display: block; font-family: var(--display); font-weight: 800; font-size: 0.95rem; }
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: 3rem; align-items: start; }
+  .hero > h1, .hero > .lede, .hero > .btn { grid-column: 1; justify-self: start; }
+  .hero-work { grid-column: 2; grid-row: 1 / span 3; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 0; align-self: center; }
+  .hero-work a { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; }
+  .hero-work img { border-bottom: 0; border-right: var(--edge); height: 100%; }
+  .hero-work span { font-size: 0.95rem; padding: 0.6rem 0.9rem; }
+  .hero-work b { font-size: 1.3rem; }
+  .sticker-a { right: -1.5rem; top: 2.2rem; width: 6.4rem; height: 6.4rem; font-size: 0.82rem; }
+  .sticker-b { right: 26rem; bottom: 1.5rem; width: 6.4rem; height: 6.4rem; font-size: 0.82rem; }
+}
+.shot-box { border: var(--edge); border-radius: var(--round); box-shadow: var(--drop); overflow: hidden; background: var(--white); }
+.shot-box img { display: block; width: 100%; height: auto; }
+
 /* ---------- project index ---------- */
 .projects { border-bottom: var(--edge); }
 .item { border-top: var(--edge); --k: var(--persian); --kt: #fff; }
@@ -197,7 +220,7 @@ h2 {
 
 .item > summary {
   list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center;
   gap: clamp(0.7rem, 2.5vw, 2rem);
   padding: clamp(0.9rem, 2.2vw, 1.6rem) clamp(0.5rem, 1.5vw, 1.2rem);
   transition: background-color 0.15s ease, color 0.15s ease, padding 0.25s cubic-bezier(.3,1.5,.5,1);
@@ -222,6 +245,11 @@ h2 {
 }
 .kind-live::before { content: ""; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--fuchsia); animation: blink 1.2s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0.2; } }
+.thumb {
+  height: clamp(2.6rem, 5.5vw, 4.4rem); width: auto; max-width: 8rem; object-fit: cover;
+  background: var(--white); border: var(--edge); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);
+}
+.item[open] .thumb { display: none; }
 .plus {
   width: clamp(2.2rem, 4.5vw, 3.2rem); aspect-ratio: 1; border-radius: 50%;
   background: var(--white); color: var(--ink); border: var(--edge);
@@ -310,7 +338,7 @@ h2 {
   .icon { min-height: 190px; }
   .kind { display: none; }
   .sticker { width: 5.6rem; height: 5.6rem; font-size: 0.72rem; }
-  .sticker-a { top: 3%; right: 0; }
+  .sticker-a { top: 1.6rem; right: 0; }
   .sticker-b { display: none; }
   .mark span { display: none; }
   .line-pink { -webkit-text-stroke-width: 2px; }

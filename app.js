@@ -116,11 +116,18 @@
     var live = p.embed && isHttps(p.embed);
     var item = el("details", "item k-" + (p.color || "persian"));
     item.id = p.id;
-    if (i === 0) item.open = true;
+    item.open = true;
 
     var head = el("summary");
     head.appendChild(el("span", "num", String(i + 1).padStart(2, "0")));
     head.appendChild(el("h3", null, p.title));
+    var thumbSrc = p.poster || p.image;
+    if (thumbSrc) {
+      var thumb = document.createElement("img");
+      thumb.className = "thumb" + (p.pixelated ? " pixelated" : "");
+      thumb.src = thumbSrc; thumb.alt = ""; thumb.loading = "lazy";
+      head.appendChild(thumb);
+    }
     head.appendChild(el("span", "kind" + (live ? " kind-live" : ""), live ? "Live demo" : (p.kind || p.year || "Project")));
     var plus = el("span", "plus", "+");
     plus.setAttribute("aria-hidden", "true");
@@ -162,6 +169,12 @@
       actions.appendChild(s.stop);
       // closing the row also stops the demo
       item.addEventListener("toggle", function () { if (!item.open && !s.stop.hidden) s.stop.click(); });
+    } else if (p.shot) {
+      var shotBox = el("div", "shot-box");
+      var shot = el("img");
+      shot.src = p.shot; shot.alt = p.shotAlt || (p.title + " screenshot"); shot.loading = "lazy";
+      shotBox.appendChild(shot);
+      panel.appendChild(shotBox);
     } else if (p.image) {
       var media = el("div", "icon");
       var pic = el("img");
