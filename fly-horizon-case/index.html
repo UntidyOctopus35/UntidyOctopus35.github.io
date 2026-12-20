@@ -51,6 +51,7 @@
         <div class="prose">
           <p>Fly Horizon is an international airline with twelve-inch touchscreens in its seatbacks and nothing good to put on them. The brief, set as a client project in a university prototyping course, asked for a system that keeps passengers engaged for a whole flight: movies, TV and music on demand, live TV channels, a flight map, a food and drink menu you can order from, and games.</p>
           <p><strong>Accessibility was a requirement, not an extra.</strong> The system had to work for passengers with visual or hearing impairments, with closed captions, audio descriptions, and navigation that never asks anyone to hold a hand against the screen.</p>
+          <p>Two details in the brief shaped a lot. The airline had a brand (a logo, navy and aqua) but this was its first step onto an interactive screen, so I was asked to extend the palette while keeping it recognisably theirs. And its market research said passengers want real-time flight information and to order food and drink from their seat, alongside something to watch.</p>
           <p>A seatback is its own kind of screen. It looks like a TV, you touch it like a phone, it sits at arm's length, and the person using it might be six or seventy-six.</p>
         </div>
         <figure class="shot">
@@ -63,12 +64,12 @@
     <section class="chapter">
       <div class="chapter-head"><span class="num">02</span><h2>Who it's for</h2></div>
       <div class="prose">
-        <p>The brief came with market research, a five-step use case and three passengers. I wrote user stories and acceptance criteria before drawing anything.</p>
+        <p>The brief came with a five-step use case and three passengers, each with goals, challenges and a level of comfort with technology. I wrote user stories and acceptance criteria before drawing anything.</p>
       </div>
       <ul class="cards">
-        <li><div class="body"><h3>Siobhan, business traveler</h3><p>Wants to get where she is going in the fewest taps: live news and flight tracking.</p></div></li>
-        <li><div class="body"><h3>Sebastian, family traveler</h3><p>Needs age filters, content ratings, family-friendly choices and simple interactions.</p></div></li>
-        <li><div class="body"><h3>Tshering, solo traveler</h3><ul class="opts"><li class="pick">My main user</li></ul><p>Long-haul flights, so the most hours with the screen: varied entertainment, the flight map, and ordering food and drink.</p></div></li>
+        <li><div class="body"><h3>Siobhan, 45, business traveler</h3><p>Short flights of three hours or less. Comfortable with technology and short on time: she wants news, flight tracking and the fewest taps between them.</p></div></li>
+        <li><div class="body"><h3>Sebastian, 32, family traveler</h3><p>A father flying with two young children, on flights kept under three hours. He needs age filters, content ratings, and screens simple enough for a child to use.</p></div></li>
+        <li><div class="body"><h3>Tshering, 25, solo explorer</h3><ul class="opts"><li class="pick">My main user</li></ul><p>Long-haul flights of six to twelve hours, so the most time with the screen and the most risk of boredom: varied entertainment, the flight map, and ordering food and drink.</p></div></li>
       </ul>
       <p class="fine">I wrote my user stories for Tshering because long-haul flights ask the most of the system. The client's five-step use case (movies, live TV, the map, drinks, games) shaped the navigation and later became the usability test.</p>
     </section>
@@ -117,7 +118,7 @@
         </figure>
       </div>
       <ul class="cards rules">
-        <li><div class="body"><h3>Pink means “you are here”</h3><div class="swatches" aria-hidden="true"><i style="--c:#084b83"></i><i style="--c:#2dc7ff"></i><i style="--c:#f5629d"></i></div><p>I kept the airline's navy and aqua and added pink for one job only: the selected state. Learn it once, read it everywhere.</p></div></li>
+        <li><div class="body"><h3>Pink means “you are here”</h3><div class="swatches" aria-hidden="true"><i style="--c:#084b83"></i><i style="--c:#2dc7ff"></i><i style="--c:#f5629d"></i></div><p>The brief asked me to extend the airline's navy and aqua for an interactive screen. I added pink for one job only: the selected state. Learn it once, read it everywhere.</p></div></li>
         <li><div class="body"><h3>48-pixel touch targets</h3><p>The minimum size for anything you can tap, on an 8-pixel spacing scale. Built for a hand reaching across a tray table.</p></div></li>
         <li><div class="body"><h3>One typeface, chosen to be read</h3><p>Inter throughout, with contrast measured to meet the WCAG AA minimum.</p></div></li>
         <li><div class="body"><h3>Six places, always in reach</h3><p>Six plainly named categories in a navigation bar that stays at the bottom of every screen.</p></div></li>
@@ -126,7 +127,7 @@
 
     <section class="chapter">
       <div class="chapter-head"><span class="num">05</span><h2>The twelve screens</h2></div>
-      <div class="prose"><p>The full high-fidelity prototype, as tested. Select any screen to see it full size.</p></div>
+      <div class="prose"><p>The full high-fidelity prototype, as tested. Select any screen to see it full size. The airline supplies the films, music and games; my job was how passengers find and open them.</p></div>
       <ol class="gallery">
         <li><a href="../assets/img/fly-horizon-case/01-home.webp"><img class="screen" src="../assets/img/fly-horizon-case/01-home.webp" width="1605" height="902" loading="lazy" alt="The Home screen of the Fly Horizon design."><span>01 Home</span></a></li>
         <li><a href="../assets/img/fly-horizon-case/02-movies.webp"><img class="screen" src="../assets/img/fly-horizon-case/02-movies.webp" width="1605" height="902" loading="lazy" alt="The Movies & TV screen of the Fly Horizon design."><span>02 Movies & TV</span></a></li>
