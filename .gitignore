@@ -1,0 +1,56 @@
+# Everything committed to this repository is PUBLIC on the web.
+# This file keeps sensitive or private files from being added by accident.
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+*credentials*
+*secret*
+*token*
+.npmrc
+.netrc
+.htpasswd
+
+# Private notes and journals (these live outside the site folder)
+DEVELOPMENT_JOURNAL.md
+DECISIONS_JOURNAL.md
+NOTES.md
+*.private.*
+private/
+drafts/
+
+# Claude Code, MCP and other tool state
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.playwright-mcp/
+.unslop-anything/
+
+# Source and build leftovers (only built sites belong here)
+node_modules/
+*.map
+*.log
+
+# Design source files and exports that may hold personal metadata
+*.fig
+*.psd
+*.ai
+*.sketch
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
