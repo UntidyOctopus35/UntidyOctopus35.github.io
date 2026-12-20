@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel, a desktop pet | DesignwithaPulse</title>
+  <meta name="description" content="Case study: Pixel, a pixel-art cat who lives above the Windows taskbar and lies down when the PC is working hard.">
+  <meta property="og:title" content="Pixel, a desktop pet">
+  <meta property="og:description" content="A pixel-art cat who lives above the Windows taskbar and lies down when the PC is working hard.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://untidyoctopus35.github.io/assets/img/pixel.png">
+  <meta name="theme-color" content="#0041cc">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case.css">
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the case study</a>
+
+  <header class="top">
+    <a class="mark" href="../" aria-label="DesignwithaPulse, home">
+      <svg viewBox="0 0 64 40" width="48" height="30" aria-hidden="true"><path class="beat" d="M2 22h14l6-16 10 30 8-22 5 8h17" /></svg>
+      <span>DesignwithaPulse</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case" id="story">
+    <section class="case-hero">
+      <div>
+        <p class="kicker">Case study</p>
+        <h1>Pixel</h1>
+        <p class="lede">A small black cat who lives above the Windows taskbar and lies down when the machine is working hard.</p>
+      </div>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/pixel/look-final.png">
+        <img src="../assets/img/pixel/sit.webp" width="256" height="256" alt="Pixel, a black pixel-art cat with yellow-green eyes, sitting and breathing.">
+      </picture>
+    </section>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Desktop pet</dd></div>
+      <div><dt>Runs on</dt><dd>Windows</dd></div>
+      <div><dt>Made with</dt><dd>Tauri 2, Rust, TypeScript, Claude</dd></div>
+      <div><dt>Status</dt><dd>Built, installed and running</dd></div>
+    </dl>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">01</span><h2>The idea</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>I wanted a pet for my desktop that felt alive without getting in the way. Pixel walks along the bottom of the main screen, sits down a lot (he is a cat), and never takes the keyboard or blocks a click.</p>
+          <p>Then he got a job. I asked for a warning when the processor was needed elsewhere, and the answer was a cat who gives way: <strong>when the whole PC is busy, Pixel curls up for a nap</strong> under a little sign and stops moving until things calm down.</p>
+          <p>Later the graphics card joined in, because that is the one I most need to know about when I have a lot of programs open. That turned into the best pose in the project. More on the pancake below.</p>
+        </div>
+        <figure class="shot">
+          <div class="art" style="--k: var(--grass)">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/pixel/walk-still.png"><img src="../assets/img/pixel/walk.webp" width="256" height="256" alt="Pixel walking."></picture>
+            <img src="../assets/img/pixel/nap-cpu.png" width="256" height="256" alt="Pixel curled up asleep under a sign that reads CPU 88%.">
+          </div>
+          <figcaption>His walk cycle, and the nap he takes when the processor is busy. Every picture on this page is drawn by Pixel's own sprite code.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">02</span><h2>Built twice</h2></div>
+      <div class="prose">
+        <p>The first Pixel was built in November 2026. He worked, and the first time I found him in the tray and used his menu I wrote back:</p>
+      </div>
+      <p class="quote">“it works! Woot! this delighted me!”<small>Me, on meeting the tray menu</small></p>
+      <div class="prose" style="margin-top: 2rem">
+        <p>But a lot of that build's choices had been handed to the AI with a “do it for me”: how often he walks, when he counts the PC as busy, what pause means. In December I rebuilt him with a tighter scope (walking cat and busy-PC nap; chat and memory left out) and one rule: <strong>keep what worked, and reopen every decision that was costly or that I had not made myself.</strong></p>
+        <p>Each reopened decision came back to me as options, often with measurements, and my pick went into a decision log with the alternatives and who approved it. The cards below come straight from that log.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">03</span><h2>Finding his look</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>Pixel is not an image file. He is drawn in code, one character per art pixel on a 32 by 32 grid, so any pose can be changed by editing text.</p>
+          <p>Two candidates were drawn for me: a <strong>chibi</strong> cat with a big head, big eyes and short legs, and a <strong>sleek</strong> one with a small head and a long body, legs and tail. I picked neither. The final Pixel is a mix: the chibi head, body, legs, sit and nap, with the sleek cat's thin tail.</p>
+        </div>
+        <figure class="shot">
+          <div class="art">
+            <img src="../assets/img/pixel/look-chibi.png" width="256" height="256" alt="The chibi candidate: the same cat with a thicker tail.">
+            <img src="../assets/img/pixel/look-final.png" width="256" height="256" alt="The final Pixel, with a thin tail.">
+          </div>
+          <figcaption>Left, the chibi candidate. Right, the final mix with the thin tail.</figcaption>
+        </figure>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>Which look?</h3><ul class="opts"><li>Chibi</li><li>Sleek</li><li class="pick">Mix of both</li></ul><p>Chosen part by part, in two rounds of questions.</p></div></li>
+        <li><div class="body"><h3>How big?</h3><ul class="opts"><li>3x</li><li class="pick">4x (128 px)</li><li>5x</li><li>A size setting</li></ul><p>He also ignores the Windows text-size setting, which first drew him 1.44 times too big and clipped his tail.</p></div></li>
+        <li><div class="body"><h3>How lazy?</h3><ul class="opts"><li>The old pacing</li><li>Livelier</li><li class="pick">Lazier</li></ul><p>Walk 3 to 8 seconds, sit 15 to 60. I picked this against the AI's recommendation.</p></div></li>
+        <li><div class="body"><h3>What does pause mean?</h3><ul class="opts"><li>Sit and freeze</li><li class="pick">Sit and keep breathing</li></ul><p>The first build froze him. A paused cat should still look alive.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">04</span><h2>Measure, then choose</h2></div>
+      <div class="prose">
+        <p>A pet that slows the PC down has failed at being a pet. The surprise of the first build was that walking was expensive: Windows spends processor time on every move of his window, and a smooth one-pixel walk used about a fifth of one processor core.</p>
+        <p>So for the rebuild both designs were built and timed before I chose: a small window the size of the cat that Windows moves, and a full-width strip along the taskbar with the cat moving inside it.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Share of one processor core while walking (rebuild, December 2026)</caption>
+          <thead><tr><th scope="col">Design</th><th scope="col">Step</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full-width strip</th><td>1 px</td><td class="num"><span class="bar" style="--v: 17.8"></span>16.5 to 17.8%</td></tr>
+            <tr><th scope="row">Full-width strip</th><td>3 px</td><td class="num"><span class="bar" style="--v: 10.7"></span>10.7%</td></tr>
+            <tr><th scope="row">Full-width strip</th><td>6 px</td><td class="num"><span class="bar" style="--v: 5.1"></span>5.1%</td></tr>
+            <tr><th scope="row">Small window</th><td>2 px</td><td class="num"><span class="bar" style="--v: 15.5"></span>15.5%</td></tr>
+            <tr class="pick"><th scope="row">Small window (chosen)</th><td>4 px</td><td class="num"><span class="bar" style="--v: 9.7"></span>9.7%</td></tr>
+            <tr><th scope="row">Small window</th><td>6 px</td><td class="num"><span class="bar" style="--v: 6.3"></span>6.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">At the same number of moves a second the two cost about the same, so the choice came down to what happens when something goes wrong. A broken strip is a dead band across the whole screen. A broken small window is a dead square the size of a cat. Small window it is, in 4-pixel steps: one of his own art pixels per step. I watched him walk that way and said “4 is good”.</p>
+      <p class="fine">The same thinking runs through the whole build: if anything fails, Pixel fails toward not interfering. If he cannot tell where the mouse is, he becomes click-through. If a load reading fails, it counts as calm, so he can never get stuck asleep.</p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">05</span><h2>The melted pancake</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>When the graphics card is overloaded, Pixel needed a pose that could not be mistaken for the processor nap. The options were belly-up, a loaf, or the same curled nap with a different sign.</p>
+          <p>I chose a fourth: <strong>flat on his belly, awake, melted like a pancake</strong>, under a sign with a live number. Before he gets there he pants, tongue out, while still walking and sitting. That is the early warning.</p>
+          <p>The first drawings labelled graphics memory “MEM”. I asked for that to change, because it reads as the PC's ordinary memory. It became VRAM, which made the longest sign exactly 32 cells wide: the full width of Pixel's box, with not one to spare.</p>
+        </div>
+        <figure class="shot">
+          <div class="art" style="--k: var(--majorelle)">
+            <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/pixel/flat-gpu-still.png"><img src="../assets/img/pixel/flat-gpu.webp" width="256" height="256" alt="Pixel lying flat on his belly, eyes open, under a sign that reads GPU 98%."></picture>
+            <img src="../assets/img/pixel/flat-vram.png" width="256" height="256" alt="The same flat pose under a sign that reads VRAM 93%.">
+          </div>
+          <figcaption>The pancake. The sign says which thing is full: graphics load or graphics memory.</figcaption>
+        </figure>
+      </div>
+      <ol class="strip">
+        <li><div class="art" style="--k: var(--grass)"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/pixel/walk-still.png"><img src="../assets/img/pixel/walk.webp" width="256" height="256" alt="Pixel walking."></picture></div><p><b>1. All calm</b>He walks and sits as usual.</p></li>
+        <li><div class="art" style="--k: var(--cyan)"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/pixel/walk-pant-still.png"><img src="../assets/img/pixel/walk-pant.webp" width="256" height="256" alt="Pixel walking with his tongue out."></picture></div><p><b>2. Getting warm</b>Above the pant level for 3 seconds: tongue out.</p></li>
+        <li><div class="art" style="--k: var(--fuchsia)"><img src="../assets/img/pixel/flat-gpu-still.png" width="256" height="256" alt="Pixel flat under a GPU 98% sign."></div><p><b>3. Overloaded</b>Above the lie-down level for 5 seconds: pancake, with the number.</p></li>
+        <li><div class="art" style="--k: var(--seagrass)"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/pixel/look-final.png"><img src="../assets/img/pixel/sit.webp" width="256" height="256" alt="Pixel sitting up again."></picture></div><p><b>4. Load ends</b>Below the get-up level for 5 seconds: back on his feet.</p></li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <caption>Sensitivity, changeable from the tray menu (graphics load / graphics memory)</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Pants at</th><th scope="col">Lies down at</th><th scope="col">Gets up below</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sensitive</th><td class="num">50% / 70%</td><td class="num">75% / 85%</td><td class="num">60% / 80%</td></tr>
+            <tr class="pick"><th scope="row">Balanced (default)</th><td class="num">70% / 80%</td><td class="num">90% / 90%</td><td class="num">75% / 85%</td></tr>
+            <tr><th scope="row">Only when maxed</th><td class="num">85% / 90%</td><td class="num">97% / 95%</td><td class="num">85% / 90%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">I asked for Balanced, and for the option to change it: “i want options on the app”. The settings survive a restart. Hovering his tray icon shows every number at once, including ordinary memory, so it is never confused with graphics memory.</p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">06</span><h2>Does it work?</h2></div>
+      <div class="prose">
+        <p><strong>The real test:</strong> a WebGL page drove the graphics card to 97%. Pixel panted, went flat under <code>GPU 98%</code>, and got up after the load ended. His reading matched Windows' own counter at rest (3 to 4% against 3.9%).</p>
+        <p><strong>What it costs:</strong> watching the graphics card means reading about 690 Windows counters a second. Resting cost went from 2.9% to 3.9% of one core, from one sample.</p>
+        <p><strong>What is not proven yet:</strong> graphics memory has only been tested with a pretend reading, never real pressure. Starting at sign-in is set up but has not been watched happening. Both are built; neither is claimed.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">07</span><h2>What's next</h2></div>
+      <div class="prose">
+        <p>The tray tooltip names the heaviest program, and right now it often names <code>dwm</code>. That is the Windows compositor, the part that draws every window. Blaming it answers “what is loading the graphics card?” with “the screen”.</p>
+        <p>The fix is written up and waiting to be built. It changes only the name in brackets; the total that drives the cat stays exactly as it is.</p>
+      </div>
+      <div class="next">
+        <span>Now</span>
+        <div class="was">GPU 4% (dwm)</div>
+        <span>After the fix</span>
+        <div>GPU 92% (screen effects · Chrome 61%)</div>
+      </div>
+      <ol class="steps">
+        <li><strong>Only rank programs that own a visible window.</strong> No list of system names to keep up to date; the compositor is never in the set because it does not own a window.</li>
+        <li><strong>Per program, take the busiest engine, never the sum.</strong> A program at 30% on two engines is 30% busy, not 60%.</li>
+        <li><strong>When nobody is to blame, say so.</strong> If all the load is drawing the screen, the tooltip says “screen effects” and prints no file name at all.</li>
+        <li><strong>Leave Pixel out.</strong> He owns a window and uses the graphics card on purpose, so otherwise he would bravely help blame himself.</li>
+      </ol>
+    </section>
+
+    <p class="case-end">
+      <a class="btn" href="../#pixel">← Back to the work</a>
+      <a class="btn btn-quiet" href="mailto:lundyash03@gmail.com">Say hello</a>
+    </p>
+  </main>
+</body>
+</html>

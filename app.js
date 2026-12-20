@@ -144,6 +144,11 @@
       open.href = p.embed;
       actions.appendChild(open);
     }
+    if (p.caseStudy) {
+      var cs = el("a", "btn btn-small", "Read the case study →");
+      cs.href = p.caseStudy;
+      actions.appendChild(cs);
+    }
     (p.links || []).forEach(function (l) {
       if (!isHttps(l.href)) return;
       var a = el("a", "btn btn-small", l.label + " ↗");

@@ -31,6 +31,7 @@
   Optional for both kinds:
 
     links   [{ label: "Code", href: "https://..." }]
+    caseStudy  a page on this site with the full story, for example "pixel/"
 */
 window.PROJECTS = [
   {
@@ -67,5 +68,6 @@ window.PROJECTS = [
     kind: "Desktop pet",
     image: "assets/img/pixel.png",
     pixelated: true,
+    caseStudy: "pixel/",
   },
 ];
