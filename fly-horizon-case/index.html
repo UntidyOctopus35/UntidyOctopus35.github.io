@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fly Horizon, a seatback entertainment system | DesignwithaPulse</title>
+  <meta name="description" content="Case study: an accessible in-flight entertainment system for a 12-inch seatback screen, from brief to design system to usability testing.">
+  <meta property="og:title" content="Fly Horizon, a seatback entertainment system">
+  <meta property="og:description" content="An accessible in-flight entertainment system for a 12-inch seatback screen, from brief to design system to usability testing.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://untidyoctopus35.github.io/assets/img/fly-horizon.jpg">
+  <meta name="theme-color" content="#0041cc">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=9">
+  <link rel="stylesheet" href="../case.css?v=9">
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the case study</a>
+
+  <header class="top">
+    <a class="mark" href="../" aria-label="DesignwithaPulse, home">
+      <svg viewBox="0 0 64 40" width="48" height="30" aria-hidden="true"><path class="beat" d="M2 22h14l6-16 10 30 8-22 5 8h17" /><path class="beat blip" pathLength="100" d="M2 22h14l6-16 10 30 8-22 5 8h17" /></svg>
+      <span>DesignwithaPulse</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case" id="story">
+    <section class="case-hero dark">
+      <div>
+        <p class="kicker">Case study</p>
+        <h1>Fly Horizon</h1>
+        <p class="lede">An in-flight entertainment system for a 12-inch seatback screen, designed so nobody needs help to use it.</p>
+      </div>
+      <img src="../assets/img/fly-horizon-case/01-home.webp" width="1605" height="902" alt="The Fly Horizon home screen: a welcome message, six large buttons and a navigation bar along the bottom.">
+    </section>
+    <dl class="facts">
+      <div><dt>What</dt><dd>UX design, design system, usability testing</dd></div>
+      <div><dt>For</dt><dd>A course brief: a fictional international airline</dd></div>
+      <div><dt>Made with</dt><dd>Figma, Atomic Design, Claude Code</dd></div>
+      <div><dt>Scope</dt><dd>12 wireframes, 12 screens, 5 test tasks</dd></div>
+    </dl>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">01</span><h2>The brief</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>Fly Horizon is an international airline with twelve-inch touchscreens in its seatbacks and nothing good to put on them. The brief, set as a client project in a university prototyping course, asked for a system that keeps passengers engaged for a whole flight: movies, TV and music on demand, live TV channels, a flight map, a food and drink menu you can order from, and games.</p>
+          <p><strong>Accessibility was a requirement, not an extra.</strong> The system had to work for passengers with visual or hearing impairments, with closed captions, audio descriptions, and navigation that never asks anyone to hold a hand against the screen.</p>
+          <p>A seatback is its own kind of screen. It looks like a TV, you touch it like a phone, it sits at arm's length, and the person using it might be six or seventy-six.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/fly-horizon-case/12-accessibility.webp" width="1605" height="902" loading="lazy" alt="The Accessibility screen: closed captions, audio descriptions, text size, contrast and simplified navigation, each with large on and off buttons."></div>
+          <figcaption>Accessibility has its own screen, one tap from anywhere. Every control works with a single tap: no hold, no drag.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">02</span><h2>Who it's for</h2></div>
+      <div class="prose">
+        <p>The brief came with market research, a five-step use case and three passengers. I wrote user stories and acceptance criteria before drawing anything.</p>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>Siobhan, business traveler</h3><p>Wants to get where she is going in the fewest taps: live news and flight tracking.</p></div></li>
+        <li><div class="body"><h3>Sebastian, family traveler</h3><p>Needs age filters, content ratings, family-friendly choices and simple interactions.</p></div></li>
+        <li><div class="body"><h3>Tshering, solo traveler</h3><ul class="opts"><li class="pick">My main user</li></ul><p>Long-haul flights, so the most hours with the screen: varied entertainment, the flight map, and ordering food and drink.</p></div></li>
+      </ul>
+      <p class="fine">I wrote my user stories for Tshering because long-haul flights ask the most of the system. The client's five-step use case (movies, live TV, the map, drinks, games) shaped the navigation and later became the usability test.</p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">03</span><h2>Boxes first</h2></div>
+      <div class="prose">
+        <p>Before any colour, I drew all twelve screens as grey-box wireframes at the real seatback size. This is where the structure was decided: six sections on the home screen, a bar along the bottom that never moves, Home, Exit and Accessibility always in the same place at the top, and one job per screen.</p>
+        <p>Because the wireframes settled what goes where, they became the templates for the design system. Put a wireframe next to its finished screen and almost nothing has moved.</p>
+      </div>
+      <figure class="shot pair">
+        <div class="art flush two"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/01-home.webp" width="1003" height="564" loading="lazy" alt="Wireframe of the Home screen: grey boxes and labels, no colour or pictures."><img class="screen" src="../assets/img/fly-horizon-case/01-home.webp" width="1605" height="902" loading="lazy" alt="The finished Home screen with the same layout in colour."></div>
+        <figcaption>Home: wireframe on the left, finished screen on the right. Same six doors, same bottom bar.</figcaption>
+      </figure>
+      <figure class="shot pair">
+        <div class="art flush two"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/07-flight-map.webp" width="1003" height="564" loading="lazy" alt="Wireframe of the Flight map screen: grey boxes and labels, no colour or pictures."><img class="screen" src="../assets/img/fly-horizon-case/07-flight-map.webp" width="1605" height="902" loading="lazy" alt="The finished Flight map screen with the same layout in colour."></div>
+        <figcaption>The flight map. The wireframe marks the map as one big box, so how easy the plane is to find was never tested at this stage.</figcaption>
+      </figure>
+      <ol class="gallery four">
+        <li><a href="../assets/img/fly-horizon-case/wireframes/01-home.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/01-home.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Home screen."><span>01 Home</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/02-movies.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/02-movies.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Movies & TV screen."><span>02 Movies & TV</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/03-movie-detail.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/03-movie-detail.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Movie detail screen."><span>03 Movie detail</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/04-player.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/04-player.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Video player screen."><span>04 Video player</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/05-music.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/05-music.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Music screen."><span>05 Music</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/06-live-tv.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/06-live-tv.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Live TV screen."><span>06 Live TV</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/07-flight-map.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/07-flight-map.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Flight map screen."><span>07 Flight map</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/08-food.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/08-food.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Food & drink screen."><span>08 Food & drink</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/09-food-detail.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/09-food-detail.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Food detail screen."><span>09 Food detail</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/10-order.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/10-order.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Order review screen."><span>10 Order review</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/11-games.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/11-games.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Games screen."><span>11 Games</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/wireframes/12-accessibility.webp"><img class="screen" src="../assets/img/fly-horizon-case/wireframes/12-accessibility.webp" width="1003" height="564" loading="lazy" alt="Grey-box wireframe of the Accessibility screen."><span>12 Accessibility</span></a></li>
+      </ol>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">04</span><h2>One system, not twelve screens</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>I built the design as a system using Brad Frost's Atomic Design: small parts (atoms) combine into larger ones (molecules and organisms such as media cards, menu cards and the navigation bar), and the wireframes became templates that turn into pages once they hold content.</p>
+          <p>The system was built in Figma with AI doing the assembly. I supplied the wireframes and the palette, set the design rules, approved each implementation decision and reviewed the component structure; Claude Code, connected to Figma, created the variables, components and documentation.</p>
+          <p><strong>What it bought me:</strong> consistency and easy changes. A media card is defined once, so a fix lands everywhere. <strong>What it cost:</strong> planning up front before any screen exists, and some rigidity. A specialised screen like the flight map needs parts that bend the rules.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/fly-horizon-case/02-movies.webp" width="1605" height="902" loading="lazy" alt="The Movies and TV screen: four identical media cards in a row, with the Movies and TV tab shown in pink in the bottom navigation."></div>
+          <figcaption>The same card four times, and one pink tab that says where you are.</figcaption>
+        </figure>
+      </div>
+      <ul class="cards rules">
+        <li><div class="body"><h3>Pink means “you are here”</h3><div class="swatches" aria-hidden="true"><i style="--c:#084b83"></i><i style="--c:#2dc7ff"></i><i style="--c:#f5629d"></i></div><p>I kept the airline's navy and aqua and added pink for one job only: the selected state. Learn it once, read it everywhere.</p></div></li>
+        <li><div class="body"><h3>48-pixel touch targets</h3><p>The minimum size for anything you can tap, on an 8-pixel spacing scale. Built for a hand reaching across a tray table.</p></div></li>
+        <li><div class="body"><h3>One typeface, chosen to be read</h3><p>Inter throughout, with contrast measured to meet the WCAG AA minimum.</p></div></li>
+        <li><div class="body"><h3>Six places, always in reach</h3><p>Six plainly named categories in a navigation bar that stays at the bottom of every screen.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">05</span><h2>The twelve screens</h2></div>
+      <div class="prose"><p>The full high-fidelity prototype, as tested. Select any screen to see it full size.</p></div>
+      <ol class="gallery">
+        <li><a href="../assets/img/fly-horizon-case/01-home.webp"><img class="screen" src="../assets/img/fly-horizon-case/01-home.webp" width="1605" height="902" loading="lazy" alt="The Home screen of the Fly Horizon design."><span>01 Home</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/02-movies.webp"><img class="screen" src="../assets/img/fly-horizon-case/02-movies.webp" width="1605" height="902" loading="lazy" alt="The Movies & TV screen of the Fly Horizon design."><span>02 Movies & TV</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/03-movie-detail.webp"><img class="screen" src="../assets/img/fly-horizon-case/03-movie-detail.webp" width="1605" height="902" loading="lazy" alt="The Movie detail screen of the Fly Horizon design."><span>03 Movie detail</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/04-player.webp"><img class="screen" src="../assets/img/fly-horizon-case/04-player.webp" width="1605" height="902" loading="lazy" alt="The Video player screen of the Fly Horizon design."><span>04 Video player</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/05-music.webp"><img class="screen" src="../assets/img/fly-horizon-case/05-music.webp" width="1605" height="902" loading="lazy" alt="The Music screen of the Fly Horizon design."><span>05 Music</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/06-live-tv.webp"><img class="screen" src="../assets/img/fly-horizon-case/06-live-tv.webp" width="1605" height="902" loading="lazy" alt="The Live TV screen of the Fly Horizon design."><span>06 Live TV</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/07-flight-map.webp"><img class="screen" src="../assets/img/fly-horizon-case/07-flight-map.webp" width="1605" height="902" loading="lazy" alt="The Flight map screen of the Fly Horizon design."><span>07 Flight map</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/08-food.webp"><img class="screen" src="../assets/img/fly-horizon-case/08-food.webp" width="1605" height="902" loading="lazy" alt="The Food & drink screen of the Fly Horizon design."><span>08 Food & drink</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/09-food-detail.webp"><img class="screen" src="../assets/img/fly-horizon-case/09-food-detail.webp" width="1605" height="902" loading="lazy" alt="The Food detail screen of the Fly Horizon design."><span>09 Food detail</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/10-order.webp"><img class="screen" src="../assets/img/fly-horizon-case/10-order.webp" width="1605" height="902" loading="lazy" alt="The Order review screen of the Fly Horizon design."><span>10 Order review</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/11-games.webp"><img class="screen" src="../assets/img/fly-horizon-case/11-games.webp" width="1605" height="902" loading="lazy" alt="The Games screen of the Fly Horizon design."><span>11 Games</span></a></li>
+        <li><a href="../assets/img/fly-horizon-case/12-accessibility.webp"><img class="screen" src="../assets/img/fly-horizon-case/12-accessibility.webp" width="1605" height="902" loading="lazy" alt="The Accessibility screen of the Fly Horizon design."><span>12 Accessibility</span></a></li>
+      </ol>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">06</span><h2>Putting it in front of people</h2></div>
+      <div class="prose">
+        <p>I ran moderated, in-person sessions with two participants. Each sat in front of the touchscreen prototype and thought aloud while I read five tasks, one for each step of the client's use case. I did not help or point. Before starting, each was told the design was being tested, not them.</p>
+        <p><strong>Everyone finished every task.</strong> The prototype has no dead ends. But the two sessions looked nothing alike.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Five tasks, two participants</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Participant 1</th><th scope="col">Participant 2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Find the movie library</th><td class="ok">Immediate</td><td class="ok">Immediate, but looked to the top of the screen first</td></tr>
+            <tr><th scope="row">Find live TV and its channels</th><td class="ok">Immediate</td><td class="slow">Hesitated; looked up top for navigation</td></tr>
+            <tr><th scope="row">Open the flight map and find the plane</th><td class="ok">Immediate</td><td class="slow">Found the map, then struggled to find the plane on its route</td></tr>
+            <tr><th scope="row">Open food and drink and find the drinks</th><td class="ok">Immediate</td><td class="ok">Immediate</td></tr>
+            <tr><th scope="row">Find the games</th><td class="ok">Immediate</td><td class="slow">Hesitated; could not find games at first</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>Two habits, one screen</h3><p>Participant 1 expected a bottom bar, as on a phone, and called it the easiest part. Participant 2 looked to the top, as on a desktop, and said moving the navigation there is the one thing he would change. On a screen that looks like a TV, his expectation may be the common one.</p></div></li>
+        <li><div class="body"><h3>The map failed at its one job</h3><p>The plane was small and the route did not stand out. Participant 2 found the map but kept missing the plane on it.</p></div></li>
+        <li><div class="body"><h3>Food and drink are two things</h3><p>Participant 1 expected food and drinks to be separate places. She also asked for more food pictures and a clearer way to find the music she likes.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">07</span><h2>What I'd change</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>The prototype does not need rebuilding. It needs to be clearer about where things are.</p>
+          <ol class="steps" style="margin-top: 1rem">
+            <li><strong>Keep the navigation at the bottom</strong>, where a thumb reaches from a cabin seat, but give every page a title for people who look to the top first, and keep every label in plain words.</li>
+            <li><strong>Open the map centred on the plane</strong>, with a larger, labelled plane icon and a route that stands out.</li>
+            <li><strong>Split food and drink</strong> into two labelled pages.</li>
+            <li><strong>Add music filters</strong> so people can search for what they actually want to hear.</li>
+          </ol>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/fly-horizon-case/07-flight-map.webp" width="1605" height="902" loading="lazy" alt="The flight map screen as tested: a dark map with a thin route from JFK to LHR and a small plane icon partway along it."></div>
+          <figcaption>The map as tested. The plane is the small white shape in the middle; that is the problem.</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top: 2rem">
+        <p><strong>How far to trust this:</strong> two participants were enough to find failures, not enough to rank them. Both already knew me, so they may have been kinder than strangers would be. Next round I would test five people from outside my circle, including someone over sixty and someone who uses assistive technology, in a setup that imitates a cabin seat, and I would record times, error counts, severity and confidence.</p>
+        <p><strong>What I would do earlier next time:</strong> card sorting or tree testing while the structure was still on paper, and a first usability test at the wireframe stage, before decisions had spread through the whole system.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">08</span><h2>Then it came alive</h2></div>
+      <div class="prose">
+        <p>After the course, I had the same twelve screens rebuilt as a website that plays itself: a ghost finger taps through movies, music, the flight map and food while the sky outside the window changes mood. It is the same content and structure, restyled and set in motion.</p>
+      </div>
+      <p class="actions" style="margin-top: 1.5rem"><a class="btn" href="../#fly-horizon">Run the live version →</a></p>
+      <p class="credits"><strong>How AI was used:</strong> Claude Code built the Figma design system from my wireframes, palette and rules, and built the animated version. AI tools also helped me organise and draft my course write-ups, which this page is based on. The design decisions, the testing and the conclusions are mine.</p>
+      <p class="credits"><strong>Photos in the screens</strong> are from Unsplash, by Kay Tar, Queensland Australia, Jacob Fryer, Sean Pollock, Portraits of Modern Dairy, Logan Voss, Mario Gogh, David Hunter and Sven Mieke. The method is from <cite>Atomic Design</cite> by Brad Frost (2016).</p>
+    </section>
+
+    <p class="case-end">
+      <a class="btn" href="../#fly-horizon">← Back to the work</a>
+      <a class="btn btn-quiet" href="mailto:lundyash03@gmail.com">Say hello</a>
+    </p>
+  </main>
+</body>
+</html>

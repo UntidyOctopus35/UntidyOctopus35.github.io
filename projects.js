@@ -43,6 +43,7 @@ window.PROJECTS = [
     tags: ["Figma to code", "GSAP", "three.js", "Built with Claude Code"],
     color: "persian",
     embed: "fly-horizon/",
+    caseStudy: "fly-horizon-case/",
     poster: "assets/img/fly-horizon.jpg",
     ratio: "16 / 10",
   },
