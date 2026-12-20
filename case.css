@@ -144,3 +144,8 @@ td.slow::before { background: var(--fuchsia); }
   .gallery.four { grid-template-columns: 1fr 1fr; }
 }
 .shot .art.two { background: var(--white); align-items: center; }
+
+/* ---------- extras for the Clearday case study ---------- */
+.case-hero.green { background: var(--grass); color: var(--ink); }
+.case-hero.green h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); }
+.case-hero.green .app-icon { image-rendering: auto; width: clamp(150px, 26vw, 300px); height: auto; margin-bottom: clamp(1.5rem, 4vw, 3rem); }

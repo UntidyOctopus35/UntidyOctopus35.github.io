@@ -57,6 +57,7 @@ window.PROJECTS = [
     color: "grass",
     kind: "Desktop app",
     image: "assets/img/clearday.png",
+    caseStudy: "clearday/",
   },
   {
     id: "pixel",

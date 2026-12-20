@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearday, a calm to-do app for Windows | DesignwithaPulse</title>
+  <meta name="description" content="Case study: a free, open-source to-do app for Windows with no points and no streaks, built in two days from a decision log.">
+  <meta property="og:title" content="Clearday, a calm to-do app for Windows">
+  <meta property="og:description" content="A free, open-source to-do app for Windows with no points and no streaks, built in two days from a decision log.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://untidyoctopus35.github.io/assets/img/clearday/today.webp">
+  <meta name="theme-color" content="#4fd30d">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="stylesheet" href="../case.css?v=10">
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the case study</a>
+
+  <header class="top">
+    <a class="mark" href="../" aria-label="DesignwithaPulse, home">
+      <svg viewBox="0 0 64 40" width="48" height="30" aria-hidden="true"><path class="beat" d="M2 22h14l6-16 10 30 8-22 5 8h17" /><path class="beat blip" pathLength="100" d="M2 22h14l6-16 10 30 8-22 5 8h17" /></svg>
+      <span>DesignwithaPulse</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case" id="story">
+    <section class="case-hero green">
+      <div>
+        <p class="kicker">Case study</p>
+        <h1>Clearday</h1>
+        <p class="lede">Spend less time managing tasks. Spend more time completing them.</p>
+      </div>
+      <img class="app-icon" src="../assets/img/clearday.png" width="256" height="256" alt="The Clearday app icon: a white tick on a navy tile, with a pink half-circle sitting on the tick's short arm.">
+    </section>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Desktop to-do app</dd></div>
+      <div><dt>Runs on</dt><dd>Windows</dd></div>
+      <div><dt>Made with</dt><dd>Tauri 2, React, TypeScript, SQLite, Claude Code</dd></div>
+      <div><dt>Status</dt><dd>Version 0.1.0, built and installed</dd></div>
+    </dl>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">01</span><h2>The idea</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>I liked how a popular to-do app works: an inbox, a Today view, projects, sections, labels, and a box where you type a task the way you would say it. I did not like paying a subscription for the useful half of it.</p>
+          <p>So I made my own. Clearday follows that familiar layout, but it has its own name and look, it is free, and it runs on my own PC: <strong>no account, no subscription, no paid tier.</strong> The tasks live in one file on the computer.</p>
+          <p>There was a second purpose behind it. I had temporary access to AI development tools, and I wanted to use that time to make software that can be maintained without them: open-source parts only, an MIT licence, and a written record of every decision.</p>
+          <p>All the pictures on this page are the real app, run from its own code with made-up tasks.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/clearday/today.webp" width="1600" height="1200" loading="lazy" alt="Clearday's Today screen: a sidebar with Inbox, Today, Upcoming and four colour-coded projects, a list of tasks that were due earlier and tasks due today, and a strip of the next seven days along the bottom."></div>
+          <figcaption>Today: what was due earlier, what is due now, and the week ahead along the bottom.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">02</span><h2>Not a game</h2></div>
+      <div class="prose">
+        <p>The first build plan came back with daily goals, streaks and a points score, copied from the app it was modelled on. I sent it back:</p>
+      </div>
+      <p class="quote">“this is a ToDO app not a game”<small>Me, rejecting the first plan</small></p>
+      <div class="prose" style="margin-top: 2rem">
+        <p>My case against points and streaks is not that they are annoying. It is that they bring a second goal into an app that exists to serve one. I open a task list because I need to remember things and get them done, not to protect a streak.</p>
+        <p>That became the test for every feature: <strong>does it help a task get remembered and done?</strong> If a feature serves a goal of its own, it stays out, however small.</p>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>Engagement-centred design asks</h3><p>How often does someone come back to the app? How many things do they do in it?</p></div></li>
+        <li><div class="body"><h3>Task-centred design asks</h3><ul class="opts"><li class="pick">Clearday</li></ul><p>Can someone see what needs doing, do it, and leave without unnecessary effort?</p></div></li>
+        <li><div class="body"><h3>What that changes</h3><p>A visit that ends quickly because the work is clear counts as a success, not a lost user.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">03</span><h2>What comes first today?</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>The order of the Today list is the most important decision in the app, and I got it wrong twice before I got it right.</p>
+          <p>My first rule, given in words, did not mention priority at all. It only became obvious when I was shown a sample list sorted by that rule. I changed it, saw the next sample, and changed it again. <strong>A worked example found what the rule in words hid.</strong></p>
+          <p>Later I added one more rule: a task shows as Urgent from a day and a half before it is due. Nothing is saved when that happens. The task keeps the priority I gave it, so if I move the date later, it calms down by itself.</p>
+          <p>The strip along the bottom was my request too: the next seven days, always in view, so nothing is a surprise tomorrow.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/clearday/today-dark.webp" width="1600" height="1200" loading="lazy" alt="The Today screen in the dark theme. Two tasks that were due earlier sit at the top with a Move to today button on each, then the tasks due today, then a strip showing the next seven days with their tasks."></div>
+          <figcaption>Today in the dark theme: earlier tasks first, then today's, with the week ahead pinned underneath.</figcaption>
+        </figure>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>First try</h3><ul class="opts"><li>Late first</li><li>Then newest date</li><li>Then time</li></ul><p>Priority did nothing. An urgent task could sit under a minor one.</p></div></li>
+        <li><div class="body"><h3>Second try</h3><ul class="opts"><li>Priority first</li><li>Then the rest</li></ul><p>Now a small task a week late fell to the very bottom, where I would never see it.</p></div></li>
+        <li><div class="body"><h3>What stuck</h3><ul class="opts"><li class="pick">Late first</li><li class="pick">Then priority</li><li class="pick">Then date and time</li></ul><p>A minor task that is late sits above an urgent one due today. That is what I wanted.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">04</span><h2>A design system, one step late</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>The first screens were built in placeholder colours while I made Clearday's design system on the side: deep navy, a serif for page titles, a typeface chosen for legibility for everything else, soft-square checkboxes, and a single pink pulse when a task is completed.</p>
+          <p>Handing it over after the screens existed meant every component built so far was rewritten. <strong>Next time the design system comes before the first screen.</strong></p>
+          <p>What surprised me was how much behaviour the system settled, not only looks. Its rules decided what a late task says, how a priority is shown, and how many things a task row may carry.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/clearday/colours.webp" width="511" height="760" loading="lazy" alt="The Clearday sidebar with a colour picker open under the Coursework project: eleven colour squares in three rows, blues, pinks and others, with a tick on the chosen one."></div>
+          <figcaption>Project colours come from the system's own tints and shades, so no project can clash with the app. Error red is left out on purpose.</figcaption>
+        </figure>
+      </div>
+      <ul class="cards rules">
+        <li><div class="body"><h3>Late isn't failure</h3><div class="swatches" aria-hidden="true"><i style="--c:#c9195f"></i><i style="--c:#f73482"></i></div><p>A missed date reads “Was due yesterday” in pink, never “Overdue” in red, and comes with a one-tap “Move to today”.</p></div></li>
+        <li><div class="body"><h3>Never colour alone</h3><p>Priority is a set of bars and a word: Urgent, High, Medium. Nothing depends on telling two colours apart.</p></div></li>
+        <li><div class="body"><h3>One loud thing per view</h3><div class="swatches" aria-hidden="true"><i style="--c:#084b83"></i><i style="--c:#2dc7ff"></i><i style="--c:#f4f7fb"></i></div><p>A task row shows at most three details under its name. Labels appear only when there is room.</p></div></li>
+        <li><div class="body"><h3>Big text, by measurement</h3><p>With Windows text size turned up, the first window had half its room left. Now Clearday measures the setting and opens larger, keeping the big text.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">05</span><h2>Type it the way you'd say it</h2></div>
+      <div class="prose">
+        <p>One line is enough to make a task. Clearday reads the date, the time, a repeat, the priority, a project and labels out of what I type, and before saving it shows what it understood.</p>
+      </div>
+      <figure class="shot pair">
+        <div class="art flush"><img class="screen" src="../assets/img/clearday/quick-add.webp" width="1400" height="332" loading="lazy" alt="The Add a task field holding the text: Call the vet tomorrow 3pm p1 #Home @phone. Under it a line reads: Will save as Call the vet, Tomorrow 3:00 pm, Urgent, #Home, @phone, followed by a Keep as typed link."></div>
+        <figcaption>The “Will save as” line. If the reading is wrong, “Keep as typed” switches it off for that task.</figcaption>
+      </figure>
+      <ul class="cards">
+        <li><div class="body"><h3>Why it shows its working</h3><p>In testing, “Buy sun cream” became “Buy cream” on Sunday. A reader that guesses has to show its guess before it saves.</p></div></li>
+        <li><div class="body"><h3>A convenience that failed</h3><p>The repeat library's own phrase reader turned “every morning” into every Monday and “daily” into yearly. Clearday reads a fixed list of phrases and nothing else.</p></div></li>
+        <li><div class="body"><h3>Reuse before create</h3><p>I asked that reusing a label be as easy as making one. Look-alike labels are offered first, so “phone” and “Phone” never both exist.</p></div></li>
+        <li><div class="body"><h3>Labels stay out of the way</h3><p>Labels do not sit in the sidebar. They appear when searched for, and one search box reads labels, days and urgency.</p></div></li>
+      </ul>
+      <figure class="shot pair">
+        <div class="art flush"><img class="screen" src="../assets/img/clearday/search.webp" width="1600" height="625" loading="lazy" alt="The search box holding @phone, and the two tasks that carry that label, one of them ticked today."></div>
+        <figcaption>Searching “@phone”. The task ticked this morning is still listed: ticked tasks stay until midnight.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">06</span><h2>Reminders that don't let go</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>I dismiss reminders, and then I forget the task. A reminder that disappears after a few seconds is not much use to me.</p>
+          <p>So Clearday's reminders are built around the person I am, not the one who never forgets. Each task can carry up to five. If the task is still open an hour after it was due, Clearday asks once more. And <strong>a reminder stays on screen until I answer it.</strong></p>
+          <p>For that to work the app has to be running, so closing the window sends it to the tray, and it is set to start quietly when I sign in to Windows.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/clearday/reminders.webp" width="1400" height="454" loading="lazy" alt="The Reminders part of a task: two reminders set to 1 hour before and 10 minutes before, a link to add another, a ticked box reading If it's not done, remind me again 1 hour after it's due, and a line saying exactly when each reminder will go out."></div>
+          <figcaption>Every reminder is spelled out in words before saving, so there is no guessing when it will go off.</figcaption>
+        </figure>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>The four answers</h3><ul class="opts"><li>1 hour later</li><li>Tomorrow</li><li>Pick a time…</li><li>Dismiss</li></ul><p>Rescheduling is on the reminder itself, so putting a task off takes one click and it comes back.</p></div></li>
+        <li><div class="body"><h3>Google Calendar, one way only</h3><ul class="opts"><li>Two-way sync</li><li class="pick">One-way</li></ul><p>The plan had two-way sync. I dropped it: two places to edit one task is more managing, not less. Clearday sends tasks to its own calendar and nothing comes back.</p></div></li>
+        <li><div class="body"><h3>The narrowest key</h3><p>Clearday asks Google for permission to manage only the calendar it creates, and keeps its sign-in in the Windows credential store, not in the code.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">07</span><h2>Shaped by using it</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>Within hours of the first screen I was keeping my real tasks in Clearday, and most of what came next was me running into something and asking for it to change.</p>
+          <p>Twice the same mistake came back to me: a feature existed, but there was nowhere to start using it. Labels had no visible place to be added until one existed. Links only showed up after one was typed. The lesson went into the log: <strong>test from an empty start, not only with data.</strong></p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/clearday/task.webp" width="1400" height="1173" loading="lazy" alt="An opened task: its name, a description holding three web addresses, and under it a list titled Links in this description, 1 of 3 read, where the first link is ticked and struck through. Below are an Add link button and the due date, time, repeat, priority, project and section."></div>
+          <figcaption>An opened task. Links in the description become a clickable list, and each can be ticked off once read.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot pair">
+        <div class="art flush"><img class="screen" src="../assets/img/clearday/project.webp" width="1600" height="1000" loading="lazy" alt="A project page in Clearday called Coursework, with two sections, Module 4 and Module 5, and tasks listed under each. One task has two sub-tasks, one of them ticked and struck through."></div>
+        <figcaption>A project with sections and sub-tasks. The ticked sub-task stays under its open task as a record of what is done.</figcaption>
+      </figure>
+      <ul class="cards">
+        <li><div class="body"><h3>Ticks that reset</h3><p>Ticking a link as read first waited for Save, so my ticks vanished when I closed the task another way. Now anything drawn as a tick saves the moment it is clicked.</p></div></li>
+        <li><div class="body"><h3>Done, but still there</h3><p>A ticked task used to vanish. I wanted to see what I had finished, so it stays, struck through, until midnight.</p></div></li>
+        <li><div class="body"><h3>Sections at the top</h3><p>Picking a section sits right under the project's title, with the add field beneath it. Choose where, then add.</p></div></li>
+        <li><div class="body"><h3>An archive in plain text</h3><p>Archiving a project writes a small text file anyone can read without the app. When security software silently blocked one, the fix was to read each file back before removing anything.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">08</span><h2>Does it hold up?</h2></div>
+      <div class="prose">
+        <p><strong>What was built:</strong> version 0.1.0 came out of two days and 66 commits. The installer is 4 MB and needs no administrator rights.</p>
+        <p><strong>How it was checked:</strong> 178 automated tests, and every feature was also tried in the real window. One early check saved and read back a description a million characters long.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Automated tests passing as the app grew</caption>
+          <thead><tr><th scope="col">Point in the build</th><th scope="col">Tests</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Today's order, first rule</th><td class="num"><span class="bar" style="--v: 1.2"></span>12</td></tr>
+            <tr><th scope="row">Core app finished</th><td class="num"><span class="bar" style="--v: 6.9"></span>69</td></tr>
+            <tr><th scope="row">Reminders and calendar sync</th><td class="num"><span class="bar" style="--v: 12.9"></span>129</td></tr>
+            <tr><th scope="row">Version 0.1.0</th><td class="num"><span class="bar" style="--v: 17"></span>170</td></tr>
+            <tr class="pick"><th scope="row">Lasting reminders</th><td class="num"><span class="bar" style="--v: 17.8"></span>178</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="margin-top: 2rem">
+        <p><strong>What went wrong along the way:</strong> a tool that printed nothing was read as “not installed” when the thing was there all along. The computer crashed in the middle of installing the build tools. And a database change was nearly applied to my real tasks before any backup existed. After that near miss, every change to the database was tried on a copy first, and the real data was backed up and the backup opened before anything touched it.</p>
+        <p><strong>The purpose, tested:</strong> the PC has been reset twice since. Both times Clearday was rebuilt from its repository alone: the tests passed and the installer was built in under eight minutes.</p>
+        <p><strong>What is not done:</strong> the code is MIT licensed but the repository is still private, so it is not open-source in practice until I publish it. What a repeating task should do when it is finished late is still undecided, and tasks do not have durations yet.</p>
+      </div>
+      <p class="credits"><strong>How AI was used:</strong> Clearday's code was written by Claude Code, working from my brief, my design system and my answers. Each significant decision went into a log with the alternatives and who approved it, including the ones where I chose against the AI's recommendation. This page is based on that log and the development journal.</p>
+    </section>
+
+    <p class="case-end">
+      <a class="btn" href="../#clearday">← Back to the work</a>
+      <a class="btn btn-quiet" href="mailto:lundyash03@gmail.com">Say hello</a>
+    </p>
+  </main>
+</body>
+</html>
