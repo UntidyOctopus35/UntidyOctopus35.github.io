@@ -98,3 +98,6 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .strip li:nth-child(-n+2) { border-bottom: 2px solid var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .quote { transform: none; } }
+
+.sheet { max-width: 760px; margin: 2.2rem auto 0; }
+.sheet img { width: 100%; height: auto; border-bottom: var(--edge); }
