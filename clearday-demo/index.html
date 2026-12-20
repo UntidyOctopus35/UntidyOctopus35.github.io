@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./clearday-mark-small.svg" />
+    <meta name="viewport" content="width=1000" />
+    <meta name="robots" content="noindex" />
+    <script>
+      // Clearday is a desktop app. In a frame narrower than its window, shrink the whole page to fit.
+      (function () {
+        var BASE = 1000;
+        function fit() { var w = window.innerWidth; document.documentElement.style.zoom = w < BASE ? String(w / BASE) : ""; }
+        fit(); window.addEventListener("resize", fit);
+      })();
+    </script>
+    <title>Clearday</title>
+    <script type="module" crossorigin src="./assets/index-DpEuQJWs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Deq-3tyQ.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

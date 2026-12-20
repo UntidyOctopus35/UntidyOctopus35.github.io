@@ -52,14 +52,14 @@ window.PROJECTS = [
     title: "Clearday",
     year: "2026",
     blurb:
-      "A calm to-do list for Windows. Quick add in plain words, repeating tasks and reminders, and your tasks stay on your own computer. No points, no streaks.",
+      "A calm to-do list for Windows. Quick add in plain words, repeating tasks and reminders, and your tasks stay on your own computer. No points, no streaks. This demo runs the real interface in your browser with made-up tasks: nothing is saved, and reminders and Google Calendar need the desktop app.",
     tags: ["Desktop app", "Tauri", "React", "SQLite"],
     color: "grass",
     kind: "Desktop app",
-    image: "assets/img/clearday.png",
+    embed: "clearday-demo/",
     caseStudy: "clearday/",
-    shot: "assets/img/clearday/today.webp",
-    shotAlt: "Clearday's Today screen: a sidebar of projects, today's tasks, and the week ahead along the bottom.",
+    poster: "assets/img/clearday/demo-poster.webp",
+    ratio: "16 / 10",
   },
   {
     id: "pixel",
