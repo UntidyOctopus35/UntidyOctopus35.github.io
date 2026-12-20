@@ -87,6 +87,11 @@ a { color: inherit; }
   border: 2px solid transparent;
 }
 .top nav a:hover { background: var(--grass); border-color: var(--ink); }
+@media (max-width: 400px) {
+  .top { gap: 0.3rem; padding-left: 0.7rem; }
+  .top nav { gap: 0; }
+  .top nav a { padding: 0.55rem 0.5rem; }
+}
 
 /* ---------- buttons ---------- */
 .btn {

@@ -149,3 +149,4 @@ td.slow::before { background: var(--fuchsia); }
 .case-hero.green { background: var(--grass); color: var(--ink); }
 .case-hero.green h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); }
 .case-hero.green .app-icon { image-rendering: auto; width: clamp(150px, 26vw, 300px); height: auto; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+@media (max-width: 360px) { .case-hero.green h1 { font-size: 3rem; } }
