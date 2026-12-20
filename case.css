@@ -58,12 +58,12 @@
 .opts li.pick { background: var(--grass); }
 .opts li.pick::before { content: "✓ "; }
 
-.strip { list-style: none; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(5, 1fr); border: var(--edge); border-radius: var(--round); box-shadow: var(--drop); overflow: hidden; background: var(--white); }
+.strip { list-style: none; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(6, 1fr); border: var(--edge); border-radius: var(--round); box-shadow: var(--drop); overflow: hidden; background: var(--white); }
 .strip li { border-right: 2px solid var(--ink); display: flex; flex-direction: column; }
 .strip li:last-child { border-right: 0; }
 .strip .art { background: var(--k); display: grid; place-items: end center; padding-top: 0.6rem; border-bottom: 2px solid var(--ink); }
 .strip img { width: min(100%, 200px); }
-.strip p { padding: 0.7rem 0.9rem; font-size: 0.95rem; line-height: 1.35; }
+.strip p { padding: 0.7rem 0.8rem; font-size: 0.9rem; line-height: 1.35; }
 .strip b { display: block; font-weight: 800; }
 
 .table-wrap { overflow-x: auto; margin-top: 2rem; border: var(--edge); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); background: var(--white); }
@@ -85,6 +85,11 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .case-end { display: flex; flex-wrap: wrap; gap: 1rem; padding: clamp(4rem, 9vw, 6rem) 0 4rem; }
 
+@media (max-width: 1000px) and (min-width: 761px) {
+  .strip { grid-template-columns: repeat(3, 1fr); }
+  .strip li:nth-child(3n) { border-right: 0; }
+  .strip li:nth-child(-n+3) { border-bottom: 2px solid var(--ink); }
+}
 @media (max-width: 760px) {
   .case-hero { grid-template-columns: 1fr; }
   .case-hero .lede { padding-bottom: 0; }
@@ -96,8 +101,6 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .strip { grid-template-columns: 1fr 1fr; }
   .strip li:nth-child(even) { border-right: 0; }
   .strip li:nth-child(-n+4) { border-bottom: 2px solid var(--ink); }
-  .strip li:last-child { grid-column: 1 / -1; }
-  .strip li:last-child img { width: min(50%, 200px); }
 }
 @media (prefers-reduced-motion: reduce) { .quote { transform: none; } }
 
