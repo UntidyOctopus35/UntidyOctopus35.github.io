@@ -66,12 +66,13 @@ window.PROJECTS = [
     title: "Pixel",
     year: "2026",
     blurb:
-      "A pixel-art cat who lives on your Windows desktop and shows how hard the PC is working: he naps when the processor is busy and pants, holding up a sign, when the graphics card is overloaded.",
+      "A pixel-art cat who lives on your Windows desktop and shows how hard the PC is working: he naps when the processor is busy and pants, holding up a sign, when the graphics card is overloaded. He needs a desktop to live on, so this demo steps through every pose instead, drawn by his own code.",
     tags: ["Desktop pet", "Tauri", "Pixel art", "TypeScript"],
     color: "cyan",
     kind: "Desktop pet",
-    image: "assets/img/pixel.png",
-    pixelated: true,
+    embed: "pixel-demo/?v=1",
     caseStudy: "pixel/",
+    poster: "assets/img/pixel/demo-poster.webp",
+    ratio: "16 / 10",
   },
 ];
