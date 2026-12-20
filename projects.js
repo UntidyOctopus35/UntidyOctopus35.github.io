@@ -56,7 +56,7 @@ window.PROJECTS = [
     tags: ["Desktop app", "Tauri", "React", "SQLite"],
     color: "grass",
     kind: "Desktop app",
-    embed: "clearday-demo/",
+    embed: "clearday-demo/?v=2",
     caseStudy: "clearday/",
     poster: "assets/img/clearday/demo-poster.webp",
     ratio: "16 / 10",
