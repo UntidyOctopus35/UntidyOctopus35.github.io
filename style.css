@@ -125,7 +125,7 @@ a { color: inherit; }
 .pulse .beat {
   stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke;
   stroke-dasharray: 520; stroke-dashoffset: 520;
-  animation: draw 2.6s cubic-bezier(.6,.1,.2,1) infinite;
+  animation: draw 1.5s cubic-bezier(.6,.1,.2,1) infinite;
 }
 .line-pink {
   color: var(--fuchsia);
