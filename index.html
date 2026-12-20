@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal portfolio showcasing projects and work.">
+  <title>Your Name | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">Your Name</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Hi, I’m Your Name.</h1>
+      <p class="intro">I’m a [your role or area of interest] who enjoys [what you enjoy making or doing].</p>
+      <a class="button" href="#projects">Explore my work</a>
+    </section>
+
+    <section id="about" class="content-section">
+      <p class="eyebrow">A little about me</p>
+      <h2>About</h2>
+      <p>Write a few sentences about yourself, what you do, and what you’re learning or looking for.</p>
+    </section>
+
+    <section id="projects" class="content-section">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Project One</h3>
+          <p>Briefly describe what you made and the tools or skills you used.</p>
+          <a href="https://github.com/">View project <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="project-card">
+          <h3>Project Two</h3>
+          <p>Add another project, experiment, or piece of work you’re proud of.</p>
+          <a href="https://github.com/">View project <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Optional responsive iframe embed: replace the example URL and title.
+    <section class="content-section" aria-labelledby="embed-title">
+      <p class="eyebrow">Featured</p>
+      <h2 id="embed-title">A demo or video</h2>
+      <div class="embed-frame">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+          title="A demo of my project"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+    -->
+
+    <section id="contact" class="content-section contact-section">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Contact</h2>
+      <p>Want to connect? <a href="mailto:you@example.com">Send me an email</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Your Name</p>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
