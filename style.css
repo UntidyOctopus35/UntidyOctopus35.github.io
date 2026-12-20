@@ -287,6 +287,8 @@ h2 {
 }
 .contact :focus-visible { outline-color: #fff; }
 .contact p { font-size: 1.35rem; font-weight: 600; }
+.btn-quiet { background: var(--white); }
+.contact .btn { overflow-wrap: anywhere; }
 .contact-links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
 
 .foot { width: var(--wide); margin: 0 auto; padding: 1.5rem 0 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-weight: 700; }
