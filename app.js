@@ -188,4 +188,21 @@
   }
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
+
+  // The hero pulse line: its dashes are measured in screen pixels, so tell the
+  // stylesheet how long the line is on screen at this size.
+  var pulse = document.querySelector(".pulse");
+  if (pulse) {
+    var steps = [[78, 0], [22, -38], [34, 68], [28, -52], [16, 22], [134, 0]];
+    var measure = function () {
+      var box = pulse.getBoundingClientRect();
+      if (!box.width) return;
+      var sx = box.width / 320, sy = box.height / 80, len = 0;
+      steps.forEach(function (d) { len += Math.sqrt(d[0] * sx * d[0] * sx + d[1] * sy * d[1] * sy); });
+      pulse.style.setProperty("--len", Math.ceil(len) + "px");
+    };
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(pulse);
+    else window.addEventListener("resize", measure);
+  }
 })();

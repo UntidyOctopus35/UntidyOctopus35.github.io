@@ -122,11 +122,14 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .pulse { flex: 1; height: 1.5em; min-width: 0; overflow: visible; }
-.pulse .beat { stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke; }
-/* The line is always whole. Its beats travel along it at one steady speed:
-   the path is three identical beats long and slides left by exactly one. */
-.pulse { clip-path: inset(-30px 0); }
-.pulse .run { animation: draw 1.5s linear infinite; }
+/* The line draws on, then wipes off from the same end, at one steady speed
+   with no pause. --len is the line's length on screen, set by app.js, so the
+   moment the head arrives the tail leaves. */
+.pulse .beat {
+  stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--len, 1100px) var(--len, 1100px); stroke-dashoffset: var(--len, 1100px);
+  animation: draw 1.5s linear infinite;
+}
 .line-pink {
   color: var(--fuchsia);
   -webkit-text-stroke: 3px var(--ink);
@@ -134,8 +137,8 @@ a { color: inherit; }
   paint-order: stroke fill;
 }
 @keyframes draw {
-  from { transform: translateX(0); }
-  to { transform: translateX(-320px); }
+  from { stroke-dashoffset: var(--len, 1100px); }
+  to { stroke-dashoffset: calc(var(--len, 1100px) * -1); }
 }
 .lede {
   max-width: 34ch; margin: 2rem 0 1.8rem;
@@ -312,5 +315,5 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .pulse .run { animation: none; }
+  .pulse .beat { stroke-dashoffset: 0; }
 }
