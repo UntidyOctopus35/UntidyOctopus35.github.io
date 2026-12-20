@@ -1,4 +1,4 @@
-// Builds the project cards from projects.js. No build step, no libraries.
+// Builds the project index from projects.js. No build step, no libraries.
 (function () {
   "use strict";
 
@@ -114,20 +114,26 @@
 
   list.forEach(function (p, i) {
     var live = p.embed && isHttps(p.embed);
-    var card = el("article", "card card-" + (p.color || "cobalt") + (live ? " card-live" : ""));
-    card.id = p.id;
+    var item = el("details", "item k-" + (p.color || "persian"));
+    item.id = p.id;
+    if (i === 0) item.open = true;
 
-    var text = el("div", "card-text");
-    var meta = el("p", "card-meta");
-    meta.appendChild(el("span", "num", String(i + 1).padStart(2, "0")));
-    if (p.year) meta.appendChild(el("span", null, p.year));
-    if (live) meta.appendChild(el("span", "live-dot", "Live demo"));
-    text.appendChild(meta);
-    text.appendChild(el("h3", null, p.title));
+    var head = el("summary");
+    head.appendChild(el("span", "num", String(i + 1).padStart(2, "0")));
+    head.appendChild(el("h3", null, p.title));
+    head.appendChild(el("span", "kind" + (live ? " kind-live" : ""), live ? "Live demo" : (p.kind || p.year || "Project")));
+    var plus = el("span", "plus", "+");
+    plus.setAttribute("aria-hidden", "true");
+    head.appendChild(plus);
+    item.appendChild(head);
+
+    var panel = el("div", "panel" + (live ? " panel-live" : ""));
+    var text = el("div", "text");
     text.appendChild(el("p", "blurb", p.blurb));
 
     if (p.tags && p.tags.length) {
       var tags = el("ul", "tags");
+      if (p.year) tags.appendChild(el("li", null, p.year));
       p.tags.forEach(function (t) { tags.appendChild(el("li", null, t)); });
       text.appendChild(tags);
     }
@@ -145,29 +151,36 @@
       actions.appendChild(a);
     });
 
-    var media;
     if (live) {
       var s = stage(p);
-      media = el("div", "card-media");
-      media.appendChild(s.box);
+      panel.appendChild(s.box);
       actions.appendChild(s.stop);
+      // closing the row also stops the demo
+      item.addEventListener("toggle", function () { if (!item.open && !s.stop.hidden) s.stop.click(); });
+    } else if (p.image) {
+      var media = el("div", "icon");
+      var pic = el("img");
+      pic.src = p.image;
+      pic.alt = p.title + " icon";
+      if (p.pixelated) pic.className = "pixelated";
+      media.appendChild(pic);
+      panel.appendChild(media);
     } else {
-      media = el("div", "card-media card-icon");
-      if (p.image) {
-        var pic = el("img");
-        pic.src = p.image;
-        pic.alt = p.title + " icon";
-        pic.loading = "lazy";
-        if (p.pixelated) pic.className = "pixelated";
-        media.appendChild(pic);
-      }
+      panel.className = "panel panel-live";
     }
 
     if (actions.childNodes.length) text.appendChild(actions);
     if (live) text.appendChild(embedCode(p));
-
-    card.appendChild(media);
-    card.appendChild(text);
-    host.appendChild(card);
+    panel.appendChild(text);
+    item.appendChild(panel);
+    host.appendChild(item);
   });
+
+  // a link such as #clearday opens that project
+  function openFromHash() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === "DETAILS") target.open = true;
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 })();

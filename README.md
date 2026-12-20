@@ -28,7 +28,7 @@ with the code ready to copy).
 | --- | --- |
 | `index.html` | The page: heading, About and contact text |
 | `projects.js` | The list of projects |
-| `app.js` | Builds the cards from the list |
+| `app.js` | Builds the project list from the list |
 | `style.css` | Colours, type and layout |
 | `assets/` | Font (Bricolage Grotesque, SIL Open Font Licence) and pictures |
 | `fly-horizon/` | The built Fly Horizon demo |

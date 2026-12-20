@@ -8,7 +8,9 @@
     year    shown as a small label
     blurb   one or two sentences
     tags    small labels under the blurb
-    color   card colour: "cobalt", "pink", "yellow" or "mint"
+    color   row colour: "persian", "grass", "cyan", "fuchsia", "majorelle",
+            "berry" or "seagrass"
+    kind    small label on the row when there is no live demo ("App", "Poster"...)
 
   To show something LIVE inside the card, add:
 
@@ -38,7 +40,7 @@ window.PROJECTS = [
     blurb:
       "An airline seatback entertainment screen, taken from a 12-screen Figma file and rebuilt as a website that plays itself: a ghost finger taps through movies, music, the flight map and food while the sky outside the window changes mood.",
     tags: ["Figma to code", "GSAP", "three.js", "Built with Claude Code"],
-    color: "cobalt",
+    color: "persian",
     embed: "fly-horizon/",
     poster: "assets/img/fly-horizon.jpg",
     ratio: "16 / 10",
@@ -50,7 +52,8 @@ window.PROJECTS = [
     blurb:
       "A calm to-do list for Windows. Quick add in plain words, repeating tasks and reminders, and your tasks stay on your own computer. No points, no streaks.",
     tags: ["Desktop app", "Tauri", "React", "SQLite"],
-    color: "yellow",
+    color: "grass",
+    kind: "Desktop app",
     image: "assets/img/clearday.png",
   },
   {
@@ -60,7 +63,8 @@ window.PROJECTS = [
     blurb:
       "A pixel-art cat who lives on your Windows desktop and shows how hard the PC is working: he naps when the processor is busy and pants, holding up a sign, when the graphics card is overloaded.",
     tags: ["Desktop pet", "Tauri", "Pixel art", "TypeScript"],
-    color: "mint",
+    color: "cyan",
+    kind: "Desktop pet",
     image: "assets/img/pixel.png",
     pixelated: true,
   },
