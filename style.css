@@ -122,11 +122,9 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .pulse { flex: 1; height: 1.5em; min-width: 0; overflow: visible; }
-.pulse .beat {
-  stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke;
-  stroke-dasharray: 520; stroke-dashoffset: 520;
-  animation: draw 1.5s cubic-bezier(.6,.1,.2,1) infinite;
-}
+.pulse .beat { stroke: var(--persian); stroke-width: 9; vector-effect: non-scaling-stroke; }
+/* The line is wiped on and off from the left at a steady speed, with no pause. */
+.pulse { animation: draw 1.5s linear infinite; }
 .line-pink {
   color: var(--fuchsia);
   -webkit-text-stroke: 3px var(--ink);
@@ -134,9 +132,9 @@ a { color: inherit; }
   paint-order: stroke fill;
 }
 @keyframes draw {
-  0% { stroke-dashoffset: 520; }
-  55%, 80% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -520; }
+  from { clip-path: inset(-30px 100% -30px -30px); }
+  50% { clip-path: inset(-30px -30px -30px -30px); }
+  to { clip-path: inset(-30px -30px -30px 100%); }
 }
 .lede {
   max-width: 34ch; margin: 2rem 0 1.8rem;
@@ -313,5 +311,5 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .pulse .beat { stroke-dashoffset: 0; }
+  .pulse { animation: none; }
 }
