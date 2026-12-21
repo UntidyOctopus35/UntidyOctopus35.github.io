@@ -176,3 +176,4 @@ td.ok::before,td.slow::before{border:0}
 .shot .art.two img+img{border-color:rgb(7 18 56 / .2);border-width:1px}
 @media (max-width:1000px){.strip li,.facts div{border-bottom-color:rgb(7 18 56 / .2)!important;border-bottom-width:1px!important}}
 .next{border-width:2px}
+td.ok::before{background:#32861e} /* grass shaded with ink: 4.5:1 on white (the plain grass dot was 1.93:1) */

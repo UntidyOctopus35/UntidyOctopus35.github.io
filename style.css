@@ -398,3 +398,7 @@ body{background-image:none}
 .play:focus-visible{outline-color:var(--grass)}
 .btn:hover,.btn:active{background:var(--paper)}
 .btn-small:hover{color:var(--ink)}
+
+/* Contrast fixes (WCAG AA), using shades of the palette */
+.tape-run span:nth-child(even){color:#0138ae} /* persian shaded with ink: 4.89:1 on the green band */
+.stage:has(.play:focus-visible){outline:4px solid var(--grass);outline-offset:3px} /* ring outside the frame, on the page, whatever the poster's colours */
