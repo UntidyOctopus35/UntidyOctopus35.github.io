@@ -341,3 +341,42 @@ h2 {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .pulse .beat { stroke-dashoffset: 0; }
 }
+
+/* ---------- the Monitor look: dark page, thin lines, no outlines or hard shadows.
+   Written as overrides of the rules above. ---------- */
+:root{--line:rgb(241 236 251 / .2);color-scheme:dark}
+body{background-color:#050c2a;background-image:linear-gradient(rgb(38 244 247 / .055) 1px,transparent 1px),linear-gradient(90deg,rgb(38 244 247 / .055) 1px,transparent 1px);background-size:44px 44px;color:var(--paper)}
+:focus-visible{outline-color:var(--cyan)}
+.top{position:sticky;top:0;width:100%;margin:0;padding:.8rem max(1.25rem,calc((100% - 1180px)/2));background:rgb(5 12 42 / .92);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.top nav a{border:0;border-radius:0;font-weight:600}
+.top nav a:hover{background:none;color:var(--cyan)}
+.mark .blip{stroke:var(--paper)}
+.btn{background:var(--grass);border:0;border-radius:6px;box-shadow:none}
+.btn:hover,.btn:active{transform:none;box-shadow:none;background:var(--cyan)}
+.btn-small{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-small:hover{color:var(--ink)}
+.line-pink{-webkit-text-stroke:0;text-shadow:none}
+.pulse .beat{stroke:var(--cyan);stroke-width:5}
+.sticker{display:none}
+.hero-work a{background:rgb(255 255 255 / .05);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.hero-work a:hover{border-color:var(--cyan)}
+.hero-work img{border:0!important}
+.tape{transform:none;width:100%;margin:0;background:transparent;color:rgb(241 236 251 / .75);border-block:1px solid var(--line)}
+.tape-run{font-size:.95rem;font-weight:600;letter-spacing:.16em;padding:.9rem 0}
+.projects{border-bottom:1px solid var(--line)}
+.item{border-top:1px solid var(--line)}
+.kind{background:#050c2a;color:var(--paper);border:0;border-radius:4px;letter-spacing:.1em}
+.thumb{border:0;box-shadow:none;border-radius:6px}
+.plus{background:transparent;color:inherit;border:1px solid currentColor}
+.tags li{background:transparent;border:1px solid var(--line);border-radius:4px;font-weight:600}
+.stage{border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.knob{border:0;border-radius:6px;box-shadow:none}
+.play:hover .knob{transform:scale(1.05)}
+.stop{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:6px}
+.contact{border:0;box-shadow:none;border-radius:10px}
+.btn-quiet{background:var(--white)}
+.skip{background:var(--cyan);color:var(--ink)}
+.icon,.shot-box{border:0;box-shadow:none;color:var(--ink)}
+.item > summary:focus-visible{outline-color:var(--paper)}
+.item[open] > summary:focus-visible,.item > summary:hover:focus-visible{outline-color:var(--kt)}
+.play:focus-visible{outline-offset:-6px}

@@ -150,3 +150,28 @@ td.slow::before { background: var(--fuchsia); }
 .case-hero.green h1 { font-size: clamp(3.4rem, 11vw, 8.5rem); }
 .case-hero.green .app-icon { image-rendering: auto; width: clamp(150px, 26vw, 300px); height: auto; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
 @media (max-width: 360px) { .case-hero.green h1 { font-size: 3rem; } }
+
+/* ---------- the Monitor look on case study pages: light panels on the dark page ---------- */
+.case-hero{color:var(--ink);border:0;border-radius:10px 10px 0 0}
+.case-hero.dark{color:#fff}
+.case-hero.dark img{border:0;box-shadow:none;border-radius:8px}
+.facts{color:var(--ink);border:0;box-shadow:none;border-radius:0 0 10px 10px}
+.facts div{border-right:1px solid rgb(7 18 56 / .2)}
+.chapter-head .num{-webkit-text-stroke:0}
+.prose code,.cards code,.next code{color:var(--ink);border:0;border-radius:4px}
+.next code{background:rgb(255 255 255 / .12);color:var(--white)}
+.shot,.cards li,.strip,.table-wrap{color:var(--ink);border:0;box-shadow:none;border-radius:10px}
+.shot .art,.cards .art,.sheet img{border-bottom:0}
+.strip li{border-right:1px solid rgb(7 18 56 / .2)}
+.strip .art{border-bottom:0}
+.quote{color:var(--ink);border:0;box-shadow:none;border-radius:10px;transform:none}
+.opts li{border:1px solid rgb(7 18 56 / .35);border-radius:4px}
+caption{border-bottom:1px solid rgb(7 18 56 / .2)}
+.next{background:rgb(255 255 255 / .06);border:1px solid var(--line);border-radius:10px}
+.gallery a{color:var(--ink);border:0;box-shadow:none;border-radius:8px}
+.gallery a:hover{transform:none;box-shadow:0 0 0 2px var(--cyan)}
+.gallery img{border-bottom:0}
+.cards.rules .swatches i{border:1px solid rgb(7 18 56 / .35);border-radius:4px}
+td.ok::before,td.slow::before{border:0}
+.shot .art.two img+img{border-color:rgb(7 18 56 / .2);border-width:1px}
+@media (max-width:1000px){.strip li,.facts div{border-bottom-color:rgb(7 18 56 / .2)!important;border-bottom-width:1px!important}}
