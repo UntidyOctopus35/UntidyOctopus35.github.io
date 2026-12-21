@@ -13,10 +13,6 @@
     return n;
   }
 
-  function absolute(address) {
-    return new URL(address, document.baseURI).href;
-  }
-
   function isHttps(address) {
     try {
       var u = new URL(address, document.baseURI);
@@ -73,43 +69,6 @@
     });
 
     return { box: box, stop: stop };
-  }
-
-  function embedCode(p) {
-    var address = absolute(p.embed);
-    var title = p.title + " demo";
-    var html =
-      '<iframe src="' + address + '" title="' + title + '" width="100%" height="620" loading="lazy" allowfullscreen style="border:0"></iframe>';
-    var shortcode =
-      '[iframe src="' + address + '" width="100%" height="620" loading="lazy" title="' + title + '" allowfullscreen]';
-
-    var wrap = el("details", "code");
-    wrap.appendChild(el("summary", null, "Embed this on another site"));
-
-    [["Any website (HTML)", html], ["WordPress or CampusPress (Shortcode block)", shortcode]].forEach(function (pair) {
-      var row = el("div", "code-row");
-      row.appendChild(el("p", "code-label", pair[0]));
-      var pre = el("pre");
-      pre.appendChild(el("code", null, pair[1]));
-      pre.tabIndex = 0;
-      row.appendChild(pre);
-      var copy = el("button", "copy", "Copy");
-      copy.type = "button";
-      copy.addEventListener("click", function () {
-        var done = function () {
-          copy.textContent = "Copied";
-          setTimeout(function () { copy.textContent = "Copy"; }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(pair[1]).then(done, function () { copy.textContent = "Select and copy"; });
-        } else {
-          copy.textContent = "Select and copy";
-        }
-      });
-      row.appendChild(copy);
-      wrap.appendChild(row);
-    });
-    return wrap;
   }
 
   list.forEach(function (p, i) {
@@ -188,7 +147,6 @@
     }
 
     if (actions.childNodes.length) text.appendChild(actions);
-    if (live) text.appendChild(embedCode(p));
     panel.appendChild(text);
     item.appendChild(panel);
     host.appendChild(item);
