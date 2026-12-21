@@ -111,7 +111,9 @@
       actions.appendChild(open);
     }
     if (p.caseStudy) {
-      var cs = el("a", "btn btn-small", "Read the case study →");
+      var cs = el("a", "btn btn-small", "Read the case study ↗");
+      cs.target = "_blank";
+      cs.rel = "noopener";
       cs.href = p.caseStudy;
       actions.appendChild(cs);
     }

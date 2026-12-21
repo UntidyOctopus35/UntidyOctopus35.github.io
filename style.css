@@ -380,3 +380,21 @@ body{background-color:#050c2a;background-image:linear-gradient(rgb(38 244 247 / 
 .item > summary:focus-visible{outline-color:var(--paper)}
 .item[open] > summary:focus-visible,.item > summary:hover:focus-visible{outline-color:var(--kt)}
 .play:focus-visible{outline-offset:-6px}
+
+/* Ash's picks inside the Monitor look: plain page, heavier lines, green ticker band, green accent */
+:root{--line:rgb(241 236 251 / .6)}
+body{background-image:none}
+.top{border-bottom-width:2px}
+.item{border-top-width:2px}
+.projects{border-bottom-width:2px}
+.hero-work a,.stage,.tags li,.plus,.stop{border-width:2px}
+.tape{background:var(--grass);color:var(--ink);border:0}
+.tape-run{font-weight:800;font-size:1.15rem;letter-spacing:.05em}
+.tape-run span:nth-child(even){color:var(--persian)}
+.pulse .beat{stroke:var(--grass)}
+.top nav a:hover{color:var(--grass)}
+.hero-work a:hover{border-color:var(--grass)}
+:focus-visible{outline-color:var(--grass)}
+.play:focus-visible{outline-color:var(--grass)}
+.btn:hover,.btn:active{background:var(--paper)}
+.btn-small:hover{color:var(--ink)}
