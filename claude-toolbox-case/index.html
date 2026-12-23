@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Toolbox, flashcards for AI tools | DesignwithaPulse</title>
+  <meta name="description" content="Case study: Claude Toolbox, a site that turns every plugin and skill I use with Claude Code into a flashcard.">
+  <meta property="og:title" content="Claude Toolbox, flashcards for AI tools">
+  <meta property="og:description" content="A site that turns every plugin and skill I use with Claude Code into a flashcard.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://untidyoctopus35.github.io/assets/img/claude-toolbox.webp">
+  <meta name="theme-color" content="#050c2a">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css?v=25">
+  <link rel="stylesheet" href="../case.css?v=25">
+  <style>
+.case-hero.tb{align-items:center;padding-bottom:clamp(1.5rem,5vw,3.5rem);color:#fff;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,3rem)}
+.case-hero.tb h1{font-size:clamp(3.2rem,9.4vw,7.2rem)}
+.case-hero.tb .lede{padding-bottom:0;max-width:26ch}
+.case-hero.tb{background:#0d0428}
+.flipper{all:unset;box-sizing:border-box;position:relative;width:clamp(250px,30vw,350px);aspect-ratio:4/5;cursor:pointer;perspective:1200px;font-family:var(--body)}
+.flipper:focus-visible{outline:3px solid #4cc9f0;outline-offset:6px;border-radius:14px}
+.side{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:1.6rem;border-radius:14px;backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .2s;font-size:1.2rem;line-height:1.35;font-weight:500;color:#fff}
+.side b{font-size:1.9rem;line-height:1.05;letter-spacing:-.02em}
+.side em{font-style:normal;font-size:1rem;color:#dcd3ff;margin-top:auto}
+.front{background:#3a0ca3;border:2px solid #fff;text-align:center;align-items:center}
+.back{background:#7209b7;border:2px solid #f72585;transform:rotateY(-180deg);justify-content:flex-start}
+[aria-pressed=true] .front{transform:rotateY(180deg)}[aria-pressed=true] .back{transform:none}
+.facts a{color:inherit}
+@media (max-width:760px){.case-hero.tb{grid-template-columns:minmax(0,1fr)}.flipper{justify-self:center}}
+@media (max-width:360px){.case-hero.tb h1{font-size:2.9rem}}
+@media (prefers-reduced-motion:reduce){.side,.back{transform:none!important;transition:opacity .2s}.back{opacity:0}[aria-pressed=true] .front{opacity:0}[aria-pressed=true] .back{opacity:1}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the case study</a>
+
+  <header class="top">
+    <a class="mark" href="../" aria-label="DesignwithaPulse, home">
+      <svg viewBox="0 0 64 40" width="48" height="30" aria-hidden="true"><path class="beat" d="M2 22h14l6-16 10 30 8-22 5 8h17" /><path class="beat blip" pathLength="100" d="M2 22h14l6-16 10 30 8-22 5 8h17" /></svg>
+      <span>DesignwithaPulse</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case" id="story">
+    <section class="case-hero tb">
+      <div>
+        <p class="kicker">Case study</p>
+        <h1>Claude Toolbox</h1>
+        <p class="lede">I had more AI tools than I could remember, so I turned them into flashcards.</p>
+      </div>
+      <button class="flipper" type="button" aria-pressed="false">
+        <span class="side front"><b>Claude Toolbox</b><span>What does it do? Say it, then flip.</span></span>
+        <span class="side back"><b>Claude Toolbox</b><span>Flashcards for every plugin and skill I use with Claude Code.</span><em>Click to flip back</em></span>
+      </button>
+    </section>
+    <dl class="facts">
+      <div><dt>What</dt><dd>Flashcard site for AI tools</dd></div>
+      <div><dt>Runs on</dt><dd>The web, computer and phone sizes</dd></div>
+      <div><dt>Made with</dt><dd>Figma, React, Motion, Tailwind, Claude Code</dd></div>
+      <div><dt>Status</dt><dd>Live, <a href="https://untidyoctopus35.github.io/claude-toolbox/">try it</a></dd></div>
+    </dl>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">01</span><h2>The idea</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>I have added 239 plugins and 37 skills to Claude Code, an AI coding tool. Each one teaches it something new, from checking colour contrast to rendering video. That is too many to remember, and I cannot pick a tool for a project if I have forgotten I own it.</p>
+          <p>I started with an infographic in Figma: every tool, one plain sentence each, and something to try. It put everything in one place, but a picture only lets you look. I wanted to pick the tools up and move them around.</p>
+          <p>So I asked for the infographic to become <strong>a site where every tool is a flashcard</strong>. It went from Figma file to live site in one day.</p>
+          <p>Every toolbox picture on this page is the real site. The project in them is made up.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/claude-toolbox/cards.webp" width="1600" height="1000" loading="lazy" alt="The card wall: an index of chapters on the left, and rows of purple cards. Two cards, taste-skill and hallmark, are flipped to their pink-edged backs."></div>
+          <figcaption>The card wall. Two cards are flipped. The index on the left lists every chapter.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">02</span><h2>A card you can flip</h2></div>
+      <p class="quote">“click a card and it pops out above the rest that you can flip for more info”<small>Me, asking for the site</small></p>
+      <div class="prose" style="margin-top: 2rem">
+          <p>The front says what the tool does and gives one line to try. The back says which skills are inside, how to get it working and where it came from, with a space for my own notes.</p>
+          <p>I was given options for each part of how a card behaves. These are the ones that shaped it most.</p>
+      </div>
+      <ul class="cards">
+        <li><div class="body"><h3>What happens on a click?</h3><ul class="opts"><li>Pop out, then flip</li><li>Flip in place</li><li class="pick">Both</li></ul><p>A click flips the card where it sits. Open lifts it above the rest, with room to read.</p></div></li>
+        <li><div class="body"><h3>What is it built with?</h3><ul class="opts"><li>Plain HTML, CSS, JS</li><li class="pick">React + Vite + Motion</li><li>Next.js + shadcn/ui</li></ul><p>I chose this against the AI’s recommendation, which was plain HTML.</p></div></li>
+        <li><div class="body"><h3>Study mode?</h3><ul class="opts"><li class="pick">In the first version</li><li>Later</li><li>No</li></ul><p>One card at a time: say what it does, flip it, then mark Got it or Again.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">03</span><h2>Plan with it, learn with it</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>A project is a board with three lanes: <strong>To learn, Trying, Using</strong>. Dragging cards in shows whether a set of tools makes sense together before anything is built with them.</p>
+          <p>The cards on a board are copies, so the main wall never changes. You can try a set, change your mind, and go straight back to the default view.</p>
+          <p>Projects and notes are saved in the browser of whoever is using the site. There is no account.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/claude-toolbox/board.webp" width="1600" height="1000" loading="lazy" alt="A project board named Cat cafe site with three lanes. To learn holds logo-design and onlyfonts, Trying holds impeccable and playwright, Using holds frontend-design."></div>
+          <figcaption>A board for a made-up cat cafe site.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot pair">
+        <div class="art flush two"><img class="screen" src="../assets/img/claude-toolbox/study.webp" width="1600" height="1000" loading="lazy" alt="Study mode with the impeccable card flipped: what it does, a line to try, a notes box, and two buttons, Again and Got it."><img class="screen" src="../assets/img/claude-toolbox/learn.webp" width="1600" height="1000" loading="lazy" alt="The back of the docx card, opened large: When it helps, How it works in three steps, Good to know, and a notes box."></div>
+        <figcaption>Left, a study round. Right, one of 35 longer cards for the skills Anthropic provides, which I asked for so I could learn them properly.</figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">04</span><h2>21 out of 40</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>When the first version worked, I had it reviewed as a design. It scored <strong>21 out of 40</strong>, with 45 things to fix. The biggest problem was the opening: people come to find a card and meet a poster first.</p>
+          <p>I was offered the 7 major fixes, the 26 bigger ones, or all of them. I picked all 45.</p>
+          <p>The review also caught a mistake in the AI’s own report. It had told me the keyboard worked. It did not: flipping a card lost your place, and Study could mark a card you had not turned over yet. Those are fixed.</p>
+        </div>
+        <div class="table-wrap" style="margin-top: 0">
+        <table>
+          <caption>What the review found</caption>
+          <thead><tr><th scope="col">How serious</th><th scope="col">Findings</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Blocking</th><td class="num">0</td></tr>
+            <tr><th scope="row">Major</th><td class="num"><span class="bar" style="--v: 7"></span>7</td></tr>
+            <tr><th scope="row">Minor</th><td class="num"><span class="bar" style="--v: 19"></span>19</td></tr>
+            <tr><th scope="row">Polish</th><td class="num"><span class="bar" style="--v: 19"></span>19</td></tr>
+            <tr class="pick"><th scope="row">Fixed</th><td class="num">All 45</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+      <figure class="shot pair">
+        <div class="art flush two"><img class="screen" src="../assets/img/claude-toolbox/opening-before.webp" width="1440" height="900" loading="lazy" alt="The first opening screen in navy and green: a giant headline, three number boxes and four explainer cards, with no flashcard in sight."><img class="screen" src="../assets/img/claude-toolbox/opening.webp" width="1600" height="1000" loading="lazy" alt="The opening screen now, in purple and pink: a shorter headline, a card to try flipping, and the first row of cards already showing."></div>
+        <figcaption>Before and after. The first opening had no flashcard on it. Now there is one to flip, and the wall starts on the same screen.</figcaption>
+      </figure>
+      <ul class="cards">
+        <li><div class="body"><h3>An index</h3><p>I asked for a sidebar with chapters, so anyone can search it or jump straight to a topic.</p></div></li>
+        <li><div class="body"><h3>Room for the words</h3><p>“the switch box needs to be bigger its crowding the words.” The switch between plugins and skills was cutting off its own labels.</p></div></li>
+        <li><div class="body"><h3>A way back out</h3><p>Every filter that is on has its own ✕, and one button resets them all.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">05</span><h2>My own colours</h2></div>
+      <div class="prose">
+          <p>The first version borrowed this portfolio’s navy and green. I replaced them with a palette of my own, five colours from neon pink to sky aqua, and each one got a job.</p>
+      </div>
+      <ul class="cards rules">
+        <li><div class="body"><h3>Front and back</h3><div class="swatches" aria-hidden="true"><i style="--c:#3a0ca3"></i><i style="--c:#7209b7"></i></div><p>Fronts are royal blue-violet and backs are purple, so you can tell which side you are on.</p></div></li>
+        <li><div class="body"><h3>Pink means go</h3><div class="swatches" aria-hidden="true"><i style="--c:#f72585"></i></div><p>The main button on each screen. It is kept out of small text on cards, where it measured 3.2 to 1 and the rule is 4.5.</p></div></li>
+        <li><div class="body"><h3>Aqua points</h3><div class="swatches" aria-hidden="true"><i style="--c:#4cc9f0"></i></div><p>Lines to try, counts, and the ring that shows where the keyboard is.</p></div></li>
+        <li><div class="body"><h3>Blue outlines</h3><div class="swatches" aria-hidden="true"><i style="--c:#4361ee"></i></div><p>A lighter version of this blue draws the edges of buttons and boxes.</p></div></li>
+      </ul>
+      <p class="fine">Text contrast was measured on ten screens, and all of it meets the WCAG AA level.</p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">06</span><h2>Two versions</h2></div>
+      <div class="cols">
+        <div class="prose">
+          <p>The site has two audiences: me, and you. When I was asked who should win if a choice helps one and not the other, I said neither. There are <strong>two separate versions</strong>.</p>
+          <p>Mine also shows which tools are ready to use, and has a helper. I describe a project and it suggests cards, but only from the ones I own. Asked for three tools I do not have, it said that no card fits.</p>
+          <p>It can write new cards too. I give it a new plugin or skill, it fills in the plain sentence and the example, and I can change them before saving.</p>
+          <p>Yours is the same tool with a different introduction, and it starts empty. What is private was never put into its files, so there is nothing hidden to find.</p>
+        </div>
+        <figure class="shot">
+          <div class="art flush"><img class="screen" src="../assets/img/claude-toolbox/phone-row.webp" width="1220" height="844" loading="lazy" alt="Three phone screens side by side: the opening, a study card asking What does it do? Say it, then flip, and the cat cafe project board."></div>
+          <figcaption>The public version at phone size: the opening, a study card and a project.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">07</span><h2>Does it hold up?</h2></div>
+      <div class="prose">
+          <p><strong>What was built:</strong> 311 cards: 239 plugins, the 37 skills I added, and 35 from Anthropic.</p>
+          <p><strong>How it was checked:</strong> automated browser tests at computer and phone sizes, plus a code review by five AI reviewers. The most useful catch: if saved data was damaged, the site quietly opened empty. Now it says so and keeps a copy.</p>
+          <p><strong>What the infographic got wrong:</strong> it said my plugins held 1,934 skills. Counting only what each plugin really loads gives 1,772. The rest were stray files.</p>
+          <p><strong>What is not proven yet:</strong> it has not been tried in Safari or Firefox, on a real phone, or with a screen reader. The design has not been scored again since the 45 fixes, so I cannot tell you the new number.</p>
+      </div>
+      <p class="credits"><strong>How AI was used:</strong> Claude Code wrote the code and the card text, working from my requests, my palette and my answers. The bigger decisions went into a log with the alternatives and who made them, including the ones where I chose against the AI’s recommendation. This page is based on that log and the development journal.</p>
+    </section>
+
+    <p class="case-end">
+      <a class="btn" href="../#claude-toolbox">← Back to the work</a>
+      <a class="btn btn-quiet" href="mailto:lundyash03@gmail.com">Say hello</a>
+    </p>
+  </main>
+  <script>
+    const card = document.querySelector('.flipper'), sides = card.querySelectorAll('.side');
+    const show = on => { card.setAttribute('aria-pressed', on); sides[0].ariaHidden = String(on); sides[1].ariaHidden = String(!on); };
+    show(false);
+    card.addEventListener('click', () => show(card.getAttribute('aria-pressed') !== 'true'));
+  </script>
+</body>
+</html>

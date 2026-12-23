@@ -83,6 +83,7 @@ window.PROJECTS = [
       "Flashcards for every plugin and skill I use with Claude Code. Flip them, study them, or drag them into a project.",
     tags: ["Figma to code", "React", "Learning tool", "Built with Claude Code"],
     color: "majorelle",
+    caseStudy: "claude-toolbox-case/",
     embed: "claude-toolbox/?v=1",
     poster: "assets/img/claude-toolbox.webp",
     ratio: "16 / 10",
