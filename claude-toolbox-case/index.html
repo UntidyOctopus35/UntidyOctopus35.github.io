@@ -33,6 +33,20 @@
 .live .stage{aspect-ratio:16/10;max-width:none;max-height:82vh}
 .live .play img{object-position:top}
 .live-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.ask{margin-top:2rem;padding:clamp(1rem,3vw,2rem);background:#0d0428;border:2px solid var(--line);border-radius:10px;color:#fff}
+.qs{display:flex;flex-wrap:wrap;gap:.7rem}
+.qs button{font:inherit;font-weight:700;text-align:left;color:#fff;background:transparent;border:2px solid #8b9cf5;border-radius:8px;padding:.7rem 1rem;min-height:44px;cursor:pointer}
+.qs button:hover{background:#3a0ca3}
+.qs button[aria-pressed=true]{background:#f72585;border-color:#f72585;color:#0d0428}
+.qs button:focus-visible{outline:3px solid #4cc9f0;outline-offset:3px}
+.answer{margin-top:1.8rem}
+.answer h3{font-size:1.7rem;margin:0}
+.answer .for,.answer small{color:#dcd3ff}
+.answer ol{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.9rem}
+.answer li{background:#3a0ca3;border-radius:8px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;line-height:1.35}
+.answer li b{font-size:1.25rem}
+.answer small{font-size:1rem;margin-top:auto;padding-top:.3rem}
+.answer .gap{margin-top:1rem;padding:.9rem 1.1rem;border:1px solid #8b9cf5;border-radius:8px}
 @media (max-width:760px){.live .stage{aspect-ratio:auto;height:min(640px,78vh)}.case-hero.tb{grid-template-columns:minmax(0,1fr)}.flipper{justify-self:center}}
 @media (max-width:360px){.case-hero.tb h1{font-size:2.9rem}}
 @media (prefers-reduced-motion:reduce){.side,.back{transform:none!important;transition:opacity .2s}.back{opacity:0}[aria-pressed=true] .front{opacity:0}[aria-pressed=true] .back{opacity:1}}
@@ -182,12 +196,61 @@
     </section>
 
     <section class="chapter">
-      <div class="chapter-head"><span class="num">06</span><h2>Two versions</h2></div>
+      <div class="chapter-head"><span class="num">06</span><h2>Ask your toolbox</h2></div>
+      <div class="prose">
+          <p>I wanted to describe a project and get suggestions from my own tools, not from the whole internet. I say what I want to build, and Claude picks the cards that fit and says why. It can only suggest cards from my toolbox, and every pick is checked against the real cards before I see it.</p>
+          <p>It runs on my own computer with my own Claude account, so it is not in the public version. These are <strong>three real questions with the answers it gave</strong>. Press one to see what it picked.</p>
+      </div>
+      <div class="ask">
+        <div class="qs" role="group" aria-label="Example questions">
+          <button type="button" aria-pressed="true" aria-controls="answer-1">A booking site for a cat cafe, with a playful look</button>
+          <button type="button" aria-pressed="false" aria-controls="answer-2">A cosy 2D platform game about two cats</button>
+          <button type="button" aria-pressed="false" aria-controls="answer-3">Which of Godot, Aseprite and Photoshop should I use?</button>
+        </div>
+        <div class="answer" id="answer-1">
+          <h3>6 cards</h3>
+          <p class="for">For: A booking site for a cat cafe, with a playful look</p>
+          <ol>
+            <li><b>frontend-design</b><span>Gives the site a bold, playful look that doesn&#x27;t feel like a template.</span><small>On the card: Anthropic&#x27;s skill for bold, distinctive web design.</small></li>
+            <li><b>ui-ux-pro-max</b><span>Helps you pick a fun style, colours and fonts that suit a cat cafe.</span><small>On the card: A lookup book of 80 styles, 194 colour sets and font pairings.</small></li>
+            <li><b>ui-ux-behaves</b><span>Sets rules so the booking form and date picking behave the way visitors expect.</span><small>On the card: Rules for how tables, forms and dialogs should behave.</small></li>
+            <li><b>emil</b><span>Adds lively button presses and small animations for a playful feel.</span><small>On the card: Emil Kowalski&#x27;s lessons on animation, gestures and small UI details.</small></li>
+            <li><b>responsive-check</b><span>Takes pictures of the site on phone, tablet and desktop so you can check bookings look right everywhere.</span><small>On the card: Screenshots a page at phone, tablet and desktop size.</small></li>
+            <li><b>logo-design</b><span>Designs a cat cafe logo for the site.</span><small>On the card: Designs and critiques logos, built as clean SVG.</small></li>
+          </ol>
+          <p class="gap"><b>Not covered:</b> If you take payment when people book, check that choice: the only payment cards listed are for app subscriptions or Mercado Pago.</p>
+        </div>
+        <div class="answer" id="answer-2">
+          <h3>4 cards</h3>
+          <p class="for">For: A cosy 2D platform game about two cats</p>
+          <ol>
+            <li><b>unity</b><span>Unity&#x27;s own skills would help you set up scenes and build the game.</span><small>On the card: Unity&#x27;s official skills for making games.</small></li>
+            <li><b>superpowers</b><span>Helps you talk through the idea, plan it, and fix bugs step by step.</span><small>On the card: Core habits: plan first, test first, debug step by step.</small></li>
+            <li><b>image-deep-research</b><span>Finds openly licensed reference pictures to shape the cosy look of the cats and their world.</span><small>On the card: Finds reference images on open, licensed collections.</small></li>
+            <li><b>playground</b><span>Lets you try ideas like jump height and speed with sliders on a simple page before putting them in the game.</span><small>On the card: Makes a one-file page with sliders to try ideas live.</small></li>
+          </ol>
+          <p class="gap"><b>Not covered:</b> No card clearly covers drawing and animating the cat sprites or making the game&#x27;s music and sound effects.</p>
+        </div>
+        <div class="answer" id="answer-3">
+          <h3>2 cards</h3>
+          <p class="for">For: Which of Godot, Aseprite and Photoshop should I use?</p>
+          <ol>
+            <li><b>deep-research</b><span>It can compare your three options using many sources and write a report to help you choose.</span><small>On the card: Researches a big question from many sources and writes a report.</small></li>
+            <li><b>mattpocock-skills</b><span>It can question you about what you want to make, so the choice fits your goal.</span><small>On the card: Matt Pocock&#x27;s skills: grilling ideas, TDD, code review.</small></li>
+          </ol>
+          <p class="gap"><b>Not covered:</b> No card&#x27;s description mentions any of the three programs, and your question doesn&#x27;t say what you want to make, which the choice depends on.</p>
+        </div>
+      </div>
+      <p class="fine">Saved on 23 December 2026, in Claude’s own words. Each answer took about 5 seconds. One mention of whether I am signed in to a service was taken out. Nothing is sent to Claude when you press a question.</p>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-head"><span class="num">07</span><h2>Two versions</h2></div>
       <div class="cols">
         <div class="prose">
           <p>The site has two audiences: me, and you. When I was asked who should win if a choice helps one and not the other, I said neither. There are <strong>two separate versions</strong>.</p>
-          <p>Mine also shows which tools are ready to use, and has a helper. I describe a project and it suggests cards, but only from the ones I own. Asked for three tools I do not have, it said that no card fits.</p>
-          <p>It can write new cards too. I give it a new plugin or skill, it fills in the plain sentence and the example, and I can change them before saving.</p>
+          <p>Mine also shows which tools are ready to use, and it has the helper you just saw.</p>
+          <p>The helper can write new cards too. I give it a new plugin or skill, it fills in the plain sentence and the example, and I can change them before saving.</p>
           <p>Yours is the same tool with a different introduction, and it starts empty. What is private was never put into its files, so there is nothing hidden to find.</p>
         </div>
         <figure class="shot">
@@ -198,7 +261,7 @@
     </section>
 
     <section class="chapter">
-      <div class="chapter-head"><span class="num">07</span><h2>Does it hold up?</h2></div>
+      <div class="chapter-head"><span class="num">08</span><h2>Does it hold up?</h2></div>
       <div class="prose">
           <p><strong>What was built:</strong> 311 cards: 239 plugins, the 37 skills I added, and 35 from Anthropic.</p>
           <p><strong>How it was checked:</strong> automated browser tests at computer and phone sizes, plus a code review by five AI reviewers. The most useful catch: if saved data was damaged, the site quietly opened empty. Now it says so and keeps a copy.</p>
@@ -229,6 +292,11 @@
       play.hidden = true; stop.hidden = false; stop.focus({ preventScroll: true });
     });
     stop.addEventListener('click', () => { box.querySelector('iframe')?.remove(); play.hidden = false; stop.hidden = true; play.focus({ preventScroll: true }); });
+    // three saved answers: the buttons only show and hide text that is already on the page
+    const questions = [...document.querySelectorAll('.qs button')];
+    const pick = q => questions.forEach(b => { b.setAttribute('aria-pressed', b === q); document.getElementById(b.getAttribute('aria-controls')).hidden = b !== q; });
+    questions.forEach(b => b.addEventListener('click', () => pick(b)));
+    pick(questions[0]);
   </script>
 </body>
 </html>
