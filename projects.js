@@ -80,7 +80,7 @@ window.PROJECTS = [
     title: "Claude Toolbox",
     year: "2026",
     blurb:
-      "Flashcards for every plugin and skill I use with Claude Code, in plain words. Flip a card to learn what it does, drag cards into a project to plan it, or study them in short rounds. Your projects and notes stay in your own browser.",
+      "Flashcards for every plugin and skill I use with Claude Code. Flip them, study them, or drag them into a project.",
     tags: ["Figma to code", "React", "Learning tool", "Built with Claude Code"],
     color: "majorelle",
     embed: "claude-toolbox/?v=1",
