@@ -27,7 +27,13 @@
 .back{background:#7209b7;border:2px solid #f72585;transform:rotateY(-180deg);justify-content:flex-start}
 [aria-pressed=true] .front{transform:rotateY(180deg)}[aria-pressed=true] .back{transform:none}
 .facts a{color:inherit}
-@media (max-width:760px){.case-hero.tb{grid-template-columns:minmax(0,1fr)}.flipper{justify-self:center}}
+.live{padding-top:clamp(3rem,7vw,5rem);scroll-margin-top:60px}
+.live h2{font-size:clamp(2.2rem,6.5vw,4.6rem);margin:0 0 .6rem}
+.live-note{max-width:60ch;margin-bottom:1.4rem}
+.live .stage{aspect-ratio:16/10;max-width:none;max-height:82vh}
+.live .play img{object-position:top}
+.live-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+@media (max-width:760px){.live .stage{aspect-ratio:auto;height:min(640px,78vh)}.case-hero.tb{grid-template-columns:minmax(0,1fr)}.flipper{justify-self:center}}
 @media (max-width:360px){.case-hero.tb h1{font-size:2.9rem}}
 @media (prefers-reduced-motion:reduce){.side,.back{transform:none!important;transition:opacity .2s}.back{opacity:0}[aria-pressed=true] .front{opacity:0}[aria-pressed=true] .back{opacity:1}}
 </style>
@@ -63,8 +69,21 @@
       <div><dt>What</dt><dd>Flashcard site for AI tools</dd></div>
       <div><dt>Runs on</dt><dd>The web, computer and phone sizes</dd></div>
       <div><dt>Made with</dt><dd>Figma, React, Motion, Tailwind, Claude Code</dd></div>
-      <div><dt>Status</dt><dd>Live, <a href="https://untidyoctopus35.github.io/claude-toolbox/">try it</a></dd></div>
+      <div><dt>Status</dt><dd>Live, <a href="#try">try it below</a></dd></div>
     </dl>
+
+    <section class="live" id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Try it here</h2>
+      <p class="live-note">This is the real site, not a video. Flip some cards or start a project. What you save stays in your own browser.</p>
+      <div class="stage">
+        <button class="play" type="button" aria-label="Run Claude Toolbox live in this frame">
+          <picture><source media="(max-width: 760px)" srcset="../assets/img/claude-toolbox/phone-opening.webp"><img class="screen" src="../assets/img/claude-toolbox.webp" alt=""></picture>
+          <span class="knob"><span class="tri"></span><span class="knob-label">Run it live</span></span>
+        </button>
+      </div>
+      <p class="live-actions"><a class="btn btn-small" href="../claude-toolbox/?v=1" target="_blank" rel="noopener">Open full screen ↗</a><button class="stop" type="button" hidden>Stop</button></p>
+      <noscript><style>.live .stage{display:none}</style></noscript>
+    </section>
 
     <section class="chapter">
       <div class="chapter-head"><span class="num">01</span><h2>The idea</h2></div>
@@ -199,6 +218,17 @@
     const show = on => { card.setAttribute('aria-pressed', on); sides[0].ariaHidden = String(on); sides[1].ariaHidden = String(!on); };
     show(false);
     card.addEventListener('click', () => show(card.getAttribute('aria-pressed') !== 'true'));
+    // the live demo: loads only when asked, the same way as on the home page
+    const box = document.querySelector('.live .stage'), play = box.querySelector('.play'), stop = document.querySelector('.live .stop');
+    play.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = '../claude-toolbox/?v=1';
+      frame.title = 'Claude Toolbox, live demo';
+      frame.allow = 'fullscreen';
+      box.append(frame);
+      play.hidden = true; stop.hidden = false; stop.focus({ preventScroll: true });
+    });
+    stop.addEventListener('click', () => { box.querySelector('iframe')?.remove(); play.hidden = false; stop.hidden = true; play.focus({ preventScroll: true }); });
   </script>
 </body>
 </html>
